@@ -1,0 +1,103 @@
+{
+  "id": "kegels-quick-flicks",
+  "slug": "kegels-quick-flicks",
+  "name": "Kegels (Quick Flicks)",
+  "description": "Rapid contract-release cycles to build pelvic floor speed and reactivity",
+  "conditions": ["incontinence", "enuresis"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "building",
+  "instructions": {
+    "kids": {
+      "overview": "Quick flicks are like doing little squeezes really fast! It's like your pelvic floor muscles are playing a game of catch — squeeze and let go, squeeze and let go!",
+      "steps": [
+        "Sit or lie down in a comfortable position.",
+        "Think about the muscles you use to stop peeing (don't actually try this while peeing though!).",
+        "Squeeze those muscles as fast as you can — quick!",
+        "Let go right away.",
+        "Squeeze again — quick!",
+        "Keep doing quick squeezes with the game. Try to match the timing!",
+        "Take a rest when it tells you to."
+      ],
+      "tips": [
+        "Don't hold your breath — keep breathing normally!",
+        "Don't squeeze your belly or your legs — just the muscles down below.",
+        "It's okay if it feels weird at first. You'll get better with practice!"
+      ],
+      "parentNotes": "Quick flicks train the fast-twitch fibers of the pelvic floor, which are responsible for reflexive contractions (like when coughing or sneezing). The child may not feel a strong contraction at first — that's normal. Encourage them to focus on the 'squeeze and release' rhythm rather than intensity."
+    },
+    "teens": {
+      "overview": "Quick flick kegels train the fast-twitch muscle fibers in your pelvic floor. These are the muscles that react quickly to prevent leaks during sudden movements like coughing, laughing, or running.",
+      "steps": [
+        "Sit or lie in a comfortable position.",
+        "Identify your pelvic floor muscles — the ones you'd use to stop the flow of urine.",
+        "Contract (squeeze) quickly and firmly.",
+        "Release immediately.",
+        "Repeat in a rapid rhythm, matching the on-screen prompts.",
+        "Rest between sets as directed."
+      ],
+      "tips": [
+        "Focus on speed, not maximum contraction strength.",
+        "Keep your abs, glutes, and thighs relaxed — isolate the pelvic floor.",
+        "Breathe normally throughout — don't hold your breath.",
+        "If you can't feel the contraction, try lying down, which makes it easier to isolate."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "interactive",
+        "src": "kegel-game-kids",
+        "alt": "Interactive starfish jump game for practicing quick kegel contractions"
+      }
+    ],
+    "teens": [
+      {
+        "type": "interactive",
+        "src": "kegel-game-teens",
+        "alt": "Interactive timing visualization for kegel quick flick exercises"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "game",
+    "config": {
+      "gameType": "squeeze-release",
+      "reps": 10,
+      "sets": 1,
+      "restSeconds": 30,
+      "gameConfig": {
+        "squeezeDurationMs": 1000,
+        "releaseDurationMs": 1000,
+        "difficulty": "easy"
+      }
+    },
+    "progressionOverrides": {
+      "building": {
+        "reps": 15,
+        "sets": 2,
+        "restSeconds": 20,
+        "gameConfig": {
+          "squeezeDurationMs": 800,
+          "releaseDurationMs": 800,
+          "difficulty": "medium"
+        }
+      },
+      "maintenance": {
+        "reps": 20,
+        "sets": 2,
+        "restSeconds": 15,
+        "gameConfig": {
+          "squeezeDurationMs": 500,
+          "releaseDurationMs": 500,
+          "difficulty": "hard"
+        }
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["pelvic floor (fast-twitch fibers)", "urethral sphincter"],
+    "purpose": "Quick flick kegels target the fast-twitch (Type II) muscle fibers of the pelvic floor, which are responsible for reflexive contractions that prevent stress urinary incontinence.",
+    "source": "International Children's Continence Society — Standardization Report"
+  }
+}

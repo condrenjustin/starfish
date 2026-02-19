@@ -1,0 +1,20 @@
+{
+  "id": "enuresis",
+  "name": "Nocturnal Enuresis",
+  "slug": "enuresis",
+  "description": {
+    "kids": "Sometimes your body has accidents at night while you're sleeping. That happens to lots of kids! These exercises help your body learn to stay dry.",
+    "teens": "Bedwetting (nocturnal enuresis) is very common and not your fault. These exercises strengthen the muscles that help with nighttime bladder control."
+  },
+  "exerciseIds": [
+    "belly-breathing",
+    "dead-bugs",
+    "squatty-potty",
+    "bridge-pose",
+    "pelvic-tilts",
+    "kegels-quick-flicks",
+    "kegels-long-holds",
+    "happy-baby",
+    "childs-pose"
+  ]
+}

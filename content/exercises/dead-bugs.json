@@ -1,0 +1,87 @@
+{
+  "id": "dead-bugs",
+  "slug": "dead-bugs",
+  "name": "Dead Bugs",
+  "description": "Core stability exercise performed lying on your back",
+  "conditions": ["incontinence", "enuresis", "constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Dead bugs are a funny exercise where you lie on your back and move your arms and legs like an upside-down bug! It makes your tummy muscles super strong.",
+      "steps": [
+        "Lie on your back with your arms reaching straight up toward the ceiling.",
+        "Bring your knees up so they're right above your hips, with your shins level (like a tabletop!).",
+        "Slowly lower your RIGHT arm behind your head and your LEFT leg toward the floor at the same time.",
+        "Don't let your back arch off the floor — keep it pressed down!",
+        "Bring your arm and leg back to the start position.",
+        "Now do the other side — LEFT arm and RIGHT leg.",
+        "Keep switching sides. You're doing great!"
+      ],
+      "tips": [
+        "Pretend you're a bug that got flipped over — wiggle slowly!",
+        "If it's too hard, just move one arm or one leg at a time instead of both.",
+        "Keep breathing normally while you move."
+      ],
+      "parentNotes": "Ensure your child keeps their lower back pressed into the floor throughout. If they arch, have them start with smaller ranges of motion. This exercise builds the core stability needed for pelvic floor control."
+    },
+    "teens": {
+      "overview": "Dead bugs build core stability by training your deep abdominal muscles to work while your arms and legs move. This core control is directly connected to pelvic floor function.",
+      "steps": [
+        "Lie on your back with arms extended toward the ceiling.",
+        "Lift your knees to a tabletop position (knees over hips, shins parallel to the floor).",
+        "Brace your core by pressing your lower back firmly into the floor.",
+        "Slowly extend your right arm overhead and your left leg toward the floor simultaneously.",
+        "Pause briefly, then return to the starting position.",
+        "Repeat with the opposite arm and leg.",
+        "Continue alternating for the set number of reps."
+      ],
+      "tips": [
+        "The key is keeping your lower back flat — if it arches, reduce your range of motion.",
+        "Move slowly and with control. Speed doesn't help here.",
+        "Exhale as you extend, inhale as you return."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "illustration",
+        "src": "dead-bugs-kids",
+        "alt": "Child lying on back doing dead bug exercise with arms and legs in the air"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "dead-bugs-teens",
+        "alt": "Figure demonstrating dead bug exercise with alternating arm and leg extension"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "rep-counter",
+    "config": {
+      "reps": 5,
+      "sets": 1,
+      "restSeconds": 15
+    },
+    "progressionOverrides": {
+      "building": {
+        "reps": 8,
+        "sets": 2,
+        "restSeconds": 15
+      },
+      "maintenance": {
+        "reps": 10,
+        "sets": 2,
+        "restSeconds": 10
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["transverse abdominis", "rectus abdominis", "pelvic floor"],
+    "purpose": "Dead bugs train deep core stability and coordination. The transverse abdominis and pelvic floor co-contract during this exercise, building the functional strength needed for continence.",
+    "source": "Cincinnati Children's Hospital — Pediatric PT Guidelines"
+  }
+}

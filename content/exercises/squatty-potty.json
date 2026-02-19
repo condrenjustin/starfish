@@ -1,0 +1,69 @@
+{
+  "id": "squatty-potty",
+  "slug": "squatty-potty",
+  "name": "Squatty Potty Positioning",
+  "description": "Learn the best sitting position for easier bathroom trips",
+  "conditions": ["constipation", "enuresis"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Did you know there's a special way to sit on the toilet that makes it easier to go? It's like being a little frog on a lily pad!",
+      "steps": [
+        "Sit on the toilet with your feet on a small stool or step (so your knees are higher than your hips).",
+        "Lean forward a little bit, resting your elbows on your knees.",
+        "Let your belly relax — don't suck it in!",
+        "Take a few slow belly breaths.",
+        "When you're ready, gently push like you're blowing up a balloon (not straining!).",
+        "Stay relaxed and take your time. No rushing!"
+      ],
+      "tips": [
+        "A step stool under your feet makes a huge difference!",
+        "Don't strain or push really hard — gentle is better.",
+        "Try to go at the same time every day, like after breakfast."
+      ],
+      "parentNotes": "A 6-8 inch step stool under the feet creates the optimal angle for bowel movements. The anorectal angle straightens in this position, reducing the need to strain. Encourage a routine bathroom time, ideally 20-30 minutes after meals to take advantage of the gastrocolic reflex."
+    },
+    "teens": {
+      "overview": "Proper toilet positioning uses gravity and anatomy to make bowel movements easier. Elevating your feet changes the angle of your rectum, reducing the need to strain.",
+      "steps": [
+        "Sit on the toilet and place your feet on a step stool (6-8 inches high).",
+        "Your knees should be slightly higher than your hips.",
+        "Lean forward and rest your forearms on your thighs.",
+        "Relax your abdomen completely — don't brace or suck in.",
+        "Take several slow diaphragmatic breaths to relax your pelvic floor.",
+        "When ready, use gentle abdominal pressure (like blowing out candles) rather than straining."
+      ],
+      "tips": [
+        "The elevated foot position straightens the anorectal angle, making elimination easier.",
+        "Try to establish a consistent bathroom routine, ideally after meals.",
+        "Adequate hydration and fiber support this exercise's effectiveness."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "illustration",
+        "src": "squatty-potty-kids",
+        "alt": "Child sitting on toilet with feet elevated on a step stool in proper position"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "squatty-potty-teens",
+        "alt": "Diagram showing proper toilet positioning with elevated feet"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "static",
+    "config": {}
+  },
+  "clinical": {
+    "targetMuscles": ["puborectalis", "pelvic floor"],
+    "purpose": "Elevating the feet during defecation straightens the anorectal angle from ~100° to ~126°, reducing the need for straining and promoting more complete evacuation.",
+    "source": "NIDDK — Bowel Management; Journal of Clinical Gastroenterology"
+  }
+}

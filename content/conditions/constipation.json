@@ -1,0 +1,19 @@
+{
+  "id": "constipation",
+  "name": "Constipation",
+  "slug": "constipation",
+  "description": {
+    "kids": "Sometimes it's hard to go to the bathroom, or it doesn't happen very often. That's called constipation, and lots of kids deal with it! These exercises and tips can help.",
+    "teens": "Chronic constipation can affect your pelvic floor function and daily comfort. These exercises improve coordination and motility to help things move more naturally."
+  },
+  "exerciseIds": [
+    "belly-breathing",
+    "ilu-massage",
+    "dead-bugs",
+    "squatty-potty",
+    "bridge-pose",
+    "pelvic-tilts",
+    "happy-baby",
+    "childs-pose"
+  ]
+}

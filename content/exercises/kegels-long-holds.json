@@ -1,0 +1,103 @@
+{
+  "id": "kegels-long-holds",
+  "slug": "kegels-long-holds",
+  "name": "Kegels (Long Holds)",
+  "description": "Sustained pelvic floor contractions to build endurance and strength",
+  "conditions": ["incontinence", "enuresis"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "building",
+  "instructions": {
+    "kids": {
+      "overview": "Long hold kegels are like giving your pelvic floor muscles a big, long hug! You squeeze and hold on for as long as you can. It makes those muscles really strong!",
+      "steps": [
+        "Sit or lie down in a comfortable position.",
+        "Think about the muscles you'd use to stop peeing.",
+        "Squeeze those muscles and HOLD — don't let go!",
+        "Keep holding while you count along with the game.",
+        "When the game says 'release,' let go and relax completely.",
+        "Rest and take some breaths.",
+        "Then squeeze and hold again!"
+      ],
+      "tips": [
+        "It's hard to hold for a long time at first — that's totally normal!",
+        "Don't squeeze your tummy or legs — just the muscles down below.",
+        "Try to breathe while you hold. It's tricky but you'll get it!"
+      ],
+      "parentNotes": "Long holds train the slow-twitch endurance fibers. Children may only be able to hold for 2-3 seconds initially — that's normal. Gradually increase hold time as strength builds. If they lose the contraction before time is up, encourage them to release and start fresh on the next rep."
+    },
+    "teens": {
+      "overview": "Long hold kegels target the slow-twitch muscle fibers in your pelvic floor, building the endurance needed to maintain continence throughout the day.",
+      "steps": [
+        "Sit or lie in a comfortable position.",
+        "Identify your pelvic floor muscles.",
+        "Contract (squeeze) and hold at a steady level of effort (about 60-70% of maximum).",
+        "Maintain the contraction for the target hold time shown on screen.",
+        "Release fully and rest for the indicated time.",
+        "Repeat for the full set."
+      ],
+      "tips": [
+        "Don't contract at maximum effort — sustainable, moderate effort is more effective.",
+        "If you feel the contraction fading before time is up, release and reset for the next rep.",
+        "Keep breathing normally. Holding your breath actually works against the exercise.",
+        "Quality of the hold matters more than duration."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "interactive",
+        "src": "kegel-game-kids",
+        "alt": "Interactive starfish hold challenge game for sustained kegel contractions"
+      }
+    ],
+    "teens": [
+      {
+        "type": "interactive",
+        "src": "kegel-game-teens",
+        "alt": "Interactive hold challenge visualization for kegel endurance exercises"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "game",
+    "config": {
+      "gameType": "hold-challenge",
+      "holdSeconds": 5,
+      "restSeconds": 5,
+      "sets": 1,
+      "reps": 5,
+      "gameConfig": {
+        "targetHoldMs": 5000,
+        "difficulty": "easy"
+      }
+    },
+    "progressionOverrides": {
+      "building": {
+        "holdSeconds": 10,
+        "restSeconds": 5,
+        "sets": 2,
+        "reps": 8,
+        "gameConfig": {
+          "targetHoldMs": 10000,
+          "difficulty": "medium"
+        }
+      },
+      "maintenance": {
+        "holdSeconds": 15,
+        "restSeconds": 5,
+        "sets": 2,
+        "reps": 10,
+        "gameConfig": {
+          "targetHoldMs": 15000,
+          "difficulty": "hard"
+        }
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["pelvic floor (slow-twitch fibers)", "levator ani"],
+    "purpose": "Long hold kegels target the slow-twitch (Type I) muscle fibers responsible for tonic pelvic floor support and sustained continence. Building endurance in these fibers is essential for daytime and nighttime bladder control.",
+    "source": "AAP — Guidelines on Pediatric Urinary Incontinence Management"
+  }
+}

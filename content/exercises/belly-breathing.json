@@ -1,0 +1,85 @@
+{
+  "id": "belly-breathing",
+  "slug": "belly-breathing",
+  "name": "Belly Breathing",
+  "description": "Diaphragmatic breathing to relax the pelvic floor",
+  "conditions": ["incontinence", "enuresis", "constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Belly breathing helps your body relax and makes your pelvic floor muscles work better. It's like blowing up a balloon in your tummy!",
+      "steps": [
+        "Lie down on your back with your knees bent and feet flat on the floor.",
+        "Put one hand on your chest and one hand on your belly.",
+        "Breathe in slowly through your nose — feel your belly rise like a balloon filling up!",
+        "Breathe out slowly through your mouth — feel your belly go back down.",
+        "Try to keep your chest hand still. Only your belly hand should move!",
+        "Keep going — nice and slow, like gentle ocean waves."
+      ],
+      "tips": [
+        "Imagine your belly is a balloon and you're slowly filling it with air.",
+        "If your chest is moving a lot, try putting a small stuffed animal on your belly and watch it ride up and down!",
+        "This is a great exercise to do before bed."
+      ],
+      "parentNotes": "Help your child place their hands correctly. The chest should stay relatively still while the belly rises and falls. If they're having trouble, a small stuffed animal on the belly can provide visual feedback."
+    },
+    "teens": {
+      "overview": "Diaphragmatic breathing activates your body's relaxation response and helps coordinate your pelvic floor muscles. It's the foundation for all other exercises.",
+      "steps": [
+        "Lie on your back with knees bent, feet flat on the floor.",
+        "Place one hand on your chest, the other on your abdomen.",
+        "Inhale slowly through your nose, directing the breath into your belly. Your abdomen should rise while your chest stays still.",
+        "Exhale slowly through your mouth, letting your abdomen fall naturally.",
+        "Focus on making the exhale slightly longer than the inhale.",
+        "Continue for the full set of breath cycles."
+      ],
+      "tips": [
+        "Try a 4-count inhale and 6-count exhale to start.",
+        "If you feel lightheaded, return to normal breathing and try shorter cycles.",
+        "This exercise is useful any time you feel stressed or tense."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "animation",
+        "src": "breathing-visual-kids",
+        "alt": "Starfish character expanding and contracting with breathing rhythm"
+      }
+    ],
+    "teens": [
+      {
+        "type": "animation",
+        "src": "breathing-visual-teens",
+        "alt": "Expanding and contracting circle showing breathing rhythm"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "breathing-guide",
+    "config": {
+      "inhaleSeconds": 4,
+      "exhaleSeconds": 4,
+      "cycles": 6
+    },
+    "progressionOverrides": {
+      "building": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "cycles": 8
+      },
+      "maintenance": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "cycles": 10
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["diaphragm", "pelvic floor", "transverse abdominis"],
+    "purpose": "Diaphragmatic breathing promotes pelvic floor relaxation and coordination. The pelvic floor descends with inhalation and ascends with exhalation, training awareness and control.",
+    "source": "Boston Children's Hospital Pelvic Floor PT Program"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "happy-baby",
+  "slug": "happy-baby",
+  "name": "Happy Baby Pose",
+  "description": "Hip opener and pelvic floor stretch for relaxation",
+  "conditions": ["incontinence", "enuresis", "constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Happy baby pose is like being a happy baby lying on your back and grabbing your feet! It stretches your hips and helps your pelvic floor muscles relax.",
+      "steps": [
+        "Lie on your back.",
+        "Bring your knees up toward your chest.",
+        "Grab the outsides of your feet (or your ankles if you can't reach!).",
+        "Gently pull your knees down toward the floor beside your body.",
+        "Rock side to side gently — like a happy baby!",
+        "Keep breathing slowly and let your body relax.",
+        "Hold the stretch and enjoy it!"
+      ],
+      "tips": [
+        "Don't pull too hard — it should feel like a nice stretch, not pain.",
+        "If you can't reach your feet, hold your ankles or behind your knees instead.",
+        "Rock gently side to side — it feels really good!"
+      ],
+      "parentNotes": "This pose gently opens the hips and stretches the pelvic floor muscles. It's an excellent cooldown exercise. If your child can't reach their feet, they can hold their ankles or the backs of their thighs. The rocking motion helps release tension in the lower back and hips."
+    },
+    "teens": {
+      "overview": "Happy baby pose is a gentle hip-opening stretch that helps lengthen and relax the pelvic floor muscles. Relaxation is just as important as strengthening for pelvic floor health.",
+      "steps": [
+        "Lie on your back.",
+        "Draw your knees toward your chest.",
+        "Reach for the outside edges of your feet (or ankles/shins if needed).",
+        "Gently guide your knees down and apart, toward your armpits.",
+        "Keep your lower back on the floor as much as possible.",
+        "Hold the position, breathing deeply into your pelvic floor.",
+        "Optional: gently rock side to side for additional release."
+      ],
+      "tips": [
+        "You should feel a comfortable stretch in your inner thighs and hips — never pain.",
+        "Use deep diaphragmatic breathing to enhance the pelvic floor stretch.",
+        "This is a great pose to do before bed for overall relaxation."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "illustration",
+        "src": "happy-baby-kids",
+        "alt": "Child in happy baby yoga pose, lying on back holding feet"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "happy-baby-teens",
+        "alt": "Figure demonstrating happy baby pose from above"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "timer",
+    "config": {
+      "holdSeconds": 20,
+      "restSeconds": 10,
+      "sets": 1,
+      "reps": 2
+    },
+    "progressionOverrides": {
+      "building": {
+        "holdSeconds": 30,
+        "reps": 3,
+        "sets": 1
+      },
+      "maintenance": {
+        "holdSeconds": 45,
+        "reps": 3,
+        "sets": 1
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["pelvic floor (stretch)", "hip adductors", "hip external rotators"],
+    "purpose": "Happy baby pose provides a gentle stretch to the pelvic floor muscles and hip adductors. Pelvic floor relaxation and lengthening is essential for both continence and bowel function — an overly tight pelvic floor can be just as problematic as a weak one.",
+    "source": "Boston Children's Hospital — Pelvic Floor PT Guidelines"
+  }
+}

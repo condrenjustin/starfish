@@ -1,0 +1,90 @@
+{
+  "id": "bridge-pose",
+  "slug": "bridge-pose",
+  "name": "Bridge Pose",
+  "description": "Glute bridge with pelvic floor engagement for core and hip strength",
+  "conditions": ["incontinence", "enuresis", "constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Bridge pose is like making a bridge with your body! You lift your hips up high and hold them there. It makes your bottom muscles and tummy muscles really strong.",
+      "steps": [
+        "Lie on your back with your knees bent and feet flat on the floor, hip-width apart.",
+        "Put your arms flat on the floor by your sides.",
+        "Squeeze your bottom muscles and slowly lift your hips up toward the ceiling.",
+        "Try to make a straight line from your shoulders to your knees — like a bridge!",
+        "Hold it up there while you count!",
+        "Slowly lower your hips back down to the floor.",
+        "Rest for a moment, then do it again!"
+      ],
+      "tips": [
+        "Don't push your hips up too high — just make a nice straight line.",
+        "Keep breathing while you hold the bridge!",
+        "Squeeze your bottom muscles the whole time you're up."
+      ],
+      "parentNotes": "Cue your child to 'squeeze their bottom' as they lift. The pelvic floor co-contracts with the glutes during this exercise. Watch for overarching — the goal is a straight line from shoulders to knees, not an extreme arch."
+    },
+    "teens": {
+      "overview": "The glute bridge strengthens your glutes and engages your pelvic floor simultaneously. It's one of the most effective exercises for building pelvic stability.",
+      "steps": [
+        "Lie on your back with knees bent, feet flat and hip-width apart.",
+        "Arms rest by your sides, palms down.",
+        "Engage your pelvic floor and glutes, then press through your heels to lift your hips.",
+        "Rise until your body forms a straight line from shoulders to knees.",
+        "Hold at the top, maintaining the pelvic floor contraction.",
+        "Lower slowly with control.",
+        "Rest briefly between reps."
+      ],
+      "tips": [
+        "Focus on driving through your heels, not your toes.",
+        "Avoid pushing your hips too high — keep a neutral spine.",
+        "Exhale as you lift, inhale as you lower."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "illustration",
+        "src": "bridge-pose-kids",
+        "alt": "Child doing bridge pose with hips lifted off the ground"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "bridge-pose-teens",
+        "alt": "Figure demonstrating glute bridge exercise from side view"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "timer",
+    "config": {
+      "holdSeconds": 5,
+      "restSeconds": 5,
+      "sets": 1,
+      "reps": 5
+    },
+    "progressionOverrides": {
+      "building": {
+        "holdSeconds": 10,
+        "restSeconds": 5,
+        "sets": 2,
+        "reps": 8
+      },
+      "maintenance": {
+        "holdSeconds": 15,
+        "restSeconds": 5,
+        "sets": 2,
+        "reps": 10
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["gluteus maximus", "pelvic floor", "hamstrings", "transverse abdominis"],
+    "purpose": "The glute bridge activates the pelvic floor through co-contraction with the gluteal muscles. It builds strength in the posterior chain and promotes pelvic stability.",
+    "source": "International Children's Continence Society — Exercise Recommendations"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "ilu-massage",
+  "slug": "ilu-massage",
+  "name": "ILU Massage",
+  "description": "'I Love U' abdominal massage pattern to help with bowel movements",
+  "conditions": ["constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "The ILU massage is like writing 'I Love U' on your tummy! It helps your belly feel better and makes going to the bathroom easier.",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Using gentle pressure with your fingertips, stroke DOWN on the left side of your belly. That's the letter 'I'!",
+        "Next, stroke ACROSS from right to left under your ribs, then DOWN the left side. That's the letter 'L'!",
+        "Finally, stroke UP the right side, ACROSS under your ribs, and DOWN the left side. That makes a 'U' shape!",
+        "Repeat the whole 'I-L-U' pattern slowly.",
+        "Try to keep breathing slowly while you do it."
+      ],
+      "tips": [
+        "Use gentle pressure — it shouldn't hurt!",
+        "You can use a tiny bit of lotion to help your hands glide.",
+        "Try doing this about 30 minutes before you want to go to the bathroom."
+      ],
+      "parentNotes": "Guide your child through the ILU pattern. The strokes follow the path of the large intestine. Use gentle but firm pressure — about the weight of a hand resting naturally. This is best done 20-30 minutes before a planned bathroom time."
+    },
+    "teens": {
+      "overview": "The ILU massage follows the path of your large intestine to promote motility and relieve constipation. The letters I, L, and U trace the descending, transverse, and ascending colon.",
+      "steps": [
+        "Lie on your back with knees bent, abdomen relaxed.",
+        "Using 2-3 fingers with moderate pressure, stroke downward along the left side of your abdomen (the 'I' — descending colon).",
+        "Next, stroke across from right to left just below your ribcage, then down the left side (the 'L' — transverse + descending colon).",
+        "Finally, stroke up the right side, across below the ribs, and down the left side (the 'U' — ascending + transverse + descending colon).",
+        "Repeat the full I-L-U pattern for the set number of repetitions.",
+        "Maintain slow, deep breathing throughout."
+      ],
+      "tips": [
+        "Best done 20-30 minutes before a planned bowel movement attempt.",
+        "Use firm but comfortable pressure — you shouldn't feel pain.",
+        "A small amount of lotion can reduce friction."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "animation",
+        "src": "ilu-guide-kids",
+        "alt": "Animated guide showing the I-L-U massage pattern on an abdomen outline"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "ilu-guide-teens",
+        "alt": "Diagram showing the I-L-U massage pattern along the colon path"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "timer",
+    "config": {
+      "holdSeconds": 30,
+      "restSeconds": 10,
+      "sets": 1,
+      "reps": 3
+    },
+    "progressionOverrides": {
+      "building": {
+        "reps": 5,
+        "sets": 1
+      },
+      "maintenance": {
+        "reps": 5,
+        "sets": 2
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["abdominal wall", "colon (indirect)"],
+    "purpose": "External abdominal massage following the path of the large intestine promotes peristalsis and can help relieve functional constipation in pediatric patients.",
+    "contraindications": ["abdominal pain or tenderness", "recent abdominal surgery"],
+    "source": "NIDDK — Bowel Management for Children"
+  }
+}

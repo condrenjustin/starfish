@@ -1,0 +1,87 @@
+{
+  "id": "childs-pose",
+  "slug": "childs-pose",
+  "name": "Child's Pose",
+  "description": "Relaxation pose for pelvic floor lengthening and calming",
+  "conditions": ["incontinence", "enuresis", "constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Child's pose is a super cozy resting position. You curl up like a little ball and just breathe. It helps all your muscles — including your pelvic floor — relax and feel better.",
+      "steps": [
+        "Start on your hands and knees.",
+        "Push your bottom back toward your heels.",
+        "Stretch your arms out in front of you on the floor.",
+        "Let your forehead rest on the floor (or a pillow!).",
+        "Take slow, deep belly breaths.",
+        "Feel your belly press against your thighs as you breathe.",
+        "Stay here and relax — you're doing great!"
+      ],
+      "tips": [
+        "If your bottom doesn't reach your heels, that's totally fine! Just go as far as feels comfortable.",
+        "Put a pillow under your forehead if the floor feels too far away.",
+        "This is a resting pose — there's no wrong way to do it!"
+      ],
+      "parentNotes": "Child's pose is used as both a warmup and cooldown. It promotes diaphragmatic breathing and pelvic floor relaxation through positioning. If your child finds it uncomfortable, a pillow under the forehead and/or between the calves and thighs can help."
+    },
+    "teens": {
+      "overview": "Child's pose promotes full-body relaxation and is particularly effective for lengthening the pelvic floor muscles. Combined with diaphragmatic breathing, it activates your parasympathetic nervous system.",
+      "steps": [
+        "Start in a hands-and-knees position.",
+        "Sit your hips back toward your heels.",
+        "Extend your arms forward, letting them rest on the floor.",
+        "Rest your forehead on the floor or a folded towel.",
+        "Breathe deeply — you should feel your belly expand against your thighs with each inhale.",
+        "With each exhale, let your body sink deeper into the position.",
+        "Hold for the full duration, focusing on pelvic floor relaxation."
+      ],
+      "tips": [
+        "Focus on breathing into your back and pelvic floor — you may feel a gentle stretch.",
+        "If your hips don't reach your heels, place a pillow between your calves and thighs.",
+        "This is a great exercise for managing stress and tension."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "animation",
+        "src": "childs-pose-kids",
+        "alt": "Child in child's pose with breathing overlay showing expand and contract"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "childs-pose-teens",
+        "alt": "Figure in child's pose from side view with breathing cues"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "breathing-guide",
+    "config": {
+      "inhaleSeconds": 4,
+      "exhaleSeconds": 4,
+      "cycles": 6
+    },
+    "progressionOverrides": {
+      "building": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "cycles": 8
+      },
+      "maintenance": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 8,
+        "cycles": 10
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["pelvic floor (stretch/relax)", "lumbar paraspinals", "diaphragm"],
+    "purpose": "Child's pose positions the pelvic floor in a lengthened state while promoting diaphragmatic breathing. This combination facilitates pelvic floor relaxation and parasympathetic nervous system activation.",
+    "source": "American Physical Therapy Association — Yoga in Pediatric Rehabilitation"
+  }
+}

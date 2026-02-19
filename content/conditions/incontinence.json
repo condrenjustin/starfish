@@ -1,0 +1,19 @@
+{
+  "id": "incontinence",
+  "name": "Urinary Incontinence",
+  "slug": "incontinence",
+  "description": {
+    "kids": "Sometimes your body has accidents during the day. That's okay — lots of kids deal with this! These exercises help you get better control.",
+    "teens": "Daytime urinary incontinence means sometimes your bladder leaks when you don't want it to. It's more common than you'd think, and these exercises can help."
+  },
+  "exerciseIds": [
+    "belly-breathing",
+    "dead-bugs",
+    "bridge-pose",
+    "pelvic-tilts",
+    "kegels-quick-flicks",
+    "kegels-long-holds",
+    "happy-baby",
+    "childs-pose"
+  ]
+}

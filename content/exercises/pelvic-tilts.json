@@ -1,0 +1,88 @@
+{
+  "id": "pelvic-tilts",
+  "slug": "pelvic-tilts",
+  "name": "Pelvic Tilts",
+  "description": "Gentle pelvic tilting exercise to build awareness and control",
+  "conditions": ["incontinence", "enuresis", "constipation"],
+  "phases": ["foundation", "building", "maintenance"],
+  "difficulty": "foundation",
+  "instructions": {
+    "kids": {
+      "overview": "Pelvic tilts help you feel and control the muscles in your lower belly. It's like gently rocking your hips back and forth!",
+      "steps": [
+        "Lie on your back with your knees bent and feet flat on the floor.",
+        "Put your hands on your hip bones so you can feel the movement.",
+        "Gently tilt your hips so your lower back presses flat into the floor (like you're squishing a grape under your back!).",
+        "Hold for a moment.",
+        "Now gently tilt the other way, so there's a small arch under your lower back.",
+        "Rock back and forth between the two positions — slow and smooth!",
+        "Try to time it with your breathing."
+      ],
+      "tips": [
+        "The movement should be small and gentle — no big movements!",
+        "Imagine you have a bowl of water on your belly and you don't want to spill it.",
+        "Try breathing in as you arch, and out as you flatten."
+      ],
+      "parentNotes": "Help your child feel the difference between the two positions by placing your hand under their lower back. The movement is subtle — they should feel their back press into your hand, then release. This builds proprioceptive awareness of the pelvic region."
+    },
+    "teens": {
+      "overview": "Pelvic tilts build proprioceptive awareness of your pelvic position and teach you to control the muscles that support your pelvic floor.",
+      "steps": [
+        "Lie on your back with knees bent, feet flat on the floor.",
+        "Place your hands on your hip bones to feel the movement.",
+        "Posterior tilt: Gently flatten your lower back into the floor by tilting your pelvis upward.",
+        "Hold briefly, feeling the engagement in your lower abdominals.",
+        "Anterior tilt: Gently arch your lower back away from the floor.",
+        "Alternate between the two positions in a slow, controlled rhythm.",
+        "Coordinate with your breath: exhale on the posterior tilt, inhale on the anterior tilt."
+      ],
+      "tips": [
+        "Keep the movement small and controlled — this is about awareness, not range of motion.",
+        "Focus on feeling which muscles activate in each position.",
+        "This exercise helps you find your 'neutral pelvis' — the balanced position between the two extremes."
+      ]
+    }
+  },
+  "media": {
+    "kids": [
+      {
+        "type": "animation",
+        "src": "pelvic-tilts-kids",
+        "alt": "Animated guide showing the pelvic tilt rocking motion"
+      }
+    ],
+    "teens": [
+      {
+        "type": "illustration",
+        "src": "pelvic-tilts-teens",
+        "alt": "Side view diagram showing anterior and posterior pelvic tilt positions"
+      }
+    ]
+  },
+  "interaction": {
+    "type": "timer",
+    "config": {
+      "holdSeconds": 3,
+      "restSeconds": 3,
+      "sets": 1,
+      "reps": 8
+    },
+    "progressionOverrides": {
+      "building": {
+        "holdSeconds": 5,
+        "reps": 10,
+        "sets": 2
+      },
+      "maintenance": {
+        "holdSeconds": 5,
+        "reps": 12,
+        "sets": 2
+      }
+    }
+  },
+  "clinical": {
+    "targetMuscles": ["transverse abdominis", "lumbar multifidus", "pelvic floor"],
+    "purpose": "Pelvic tilts develop proprioceptive awareness of pelvic position and train the coordination between deep core muscles and the pelvic floor.",
+    "source": "American Physical Therapy Association — Pediatric Section"
+  }
+}

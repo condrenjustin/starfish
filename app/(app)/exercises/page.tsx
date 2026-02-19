@@ -1,0 +1,114 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/navigation';
+import { useAppStore } from '@/stores/useAppStore';
+import { getAllExercises, getExercisesForPathway } from '@/lib/exercises';
+import { Condition, AgeMode } from '@/lib/types';
+import Container from '@/components/ui/Container';
+import ExerciseCard from '@/components/exercises/ExerciseCard';
+
+type FilterMode = 'all' | 'my-program' | Condition;
+
+const FILTER_OPTIONS: { id: FilterMode; label: { kids: string; teens: string } }[] = [
+  { id: 'my-program', label: { kids: 'My Program', teens: 'My Program' } },
+  { id: 'all', label: { kids: 'All Exercises', teens: 'All Exercises' } },
+  { id: 'incontinence', label: { kids: 'Daytime', teens: 'Incontinence' } },
+  { id: 'enuresis', label: { kids: 'Bedwetting', teens: 'Enuresis' } },
+  { id: 'constipation', label: { kids: 'Constipation', teens: 'Constipation' } },
+];
+
+export default function ExercisesPage() {
+  const router = useRouter();
+  const ageMode = useAppStore((s) => s.ageMode) as AgeMode;
+  const selectedConditions = useAppStore((s) => s.selectedConditions);
+  const [filter, setFilter] = useState<FilterMode>(
+    selectedConditions.length > 0 ? 'my-program' : 'all'
+  );
+  const isKids = ageMode === 'kids';
+
+  const exercises = useMemo(() => {
+    if (filter === 'all') {
+      return getAllExercises();
+    }
+    if (filter === 'my-program') {
+      return selectedConditions.length > 0
+        ? getExercisesForPathway(selectedConditions)
+        : getAllExercises();
+    }
+    // Individual condition filter
+    return getExercisesForPathway([filter as Condition]);
+  }, [filter, selectedConditions]);
+
+  return (
+    <Container size="md" className="py-6">
+      {/* Header */}
+      <div className="mb-6">
+        <h1
+          className={`font-bold text-[var(--color-text)] ${isKids ? 'text-2xl' : 'text-xl'}`}
+          style={{ fontFamily: 'var(--font-heading)' }}
+        >
+          {isKids ? 'Exercise Library' : 'Exercises'}
+        </h1>
+        <p className="text-sm text-[var(--color-text-muted)] mt-1">
+          {exercises.length} exercise{exercises.length !== 1 ? 's' : ''}
+        </p>
+      </div>
+
+      {/* Filter chips */}
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0">
+        {FILTER_OPTIONS.map((option) => {
+          const isActive = filter === option.id;
+          // Only show "My Program" if conditions are selected
+          if (option.id === 'my-program' && selectedConditions.length === 0) return null;
+
+          return (
+            <button
+              key={option.id}
+              onClick={() => setFilter(option.id)}
+              className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-[var(--color-primary)] text-white'
+                  : 'bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:bg-[var(--color-border)]'
+              } ${isKids ? 'min-h-[44px]' : 'min-h-[36px]'}`}
+              aria-pressed={isActive}
+            >
+              {isKids ? option.label.kids : option.label.teens}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Exercise grid */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={filter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-3"
+        >
+          {exercises.map((exercise, i) => (
+            <ExerciseCard
+              key={exercise.id}
+              exercise={exercise}
+              ageMode={ageMode}
+              onClick={() => router.push(`/program/${exercise.slug}`)}
+              index={i}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
+
+      {exercises.length === 0 && (
+        <div className="text-center py-12">
+          <p className="text-[var(--color-text-muted)]">
+            No exercises found for this filter.
+          </p>
+        </div>
+      )}
+    </Container>
+  );
+}
