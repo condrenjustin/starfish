@@ -3,17 +3,20 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AgeModeSwitcher from './AgeModeSwitcher';
-
-const navItems = [
-  { href: '/program', label: 'My Program' },
-  { href: '/exercises', label: 'Exercises' },
-  { href: '/learn', label: 'Learn' },
-  { href: '/progress', label: 'Progress' },
-  { href: '/about', label: 'About' },
-];
+import LanguageSwitcher from './LanguageSwitcher';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function TeenNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: '/program', label: t('nav.my_program') },
+    { href: '/exercises', label: t('nav.exercises') },
+    { href: '/learn', label: t('nav.learn') },
+    { href: '/progress', label: t('nav.progress') },
+    { href: '/about', label: t('nav.about') },
+  ];
 
   return (
     <header
@@ -52,8 +55,9 @@ export default function TeenNav() {
           })}
         </nav>
 
-        {/* Mode switcher */}
-        <div className="hidden md:block">
+        {/* Switchers */}
+        <div className="hidden md:flex items-center gap-2">
+          <LanguageSwitcher />
           <AgeModeSwitcher />
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { Condition, AgeMode } from '@/lib/types';
 import Button from '@/components/ui/Button';
 import StarfishMascot from '@/components/ui/StarfishMascot';
@@ -11,53 +12,16 @@ interface PathwaySelectorProps {
   onComplete: () => void;
 }
 
-const CONDITIONS: {
-  id: Condition;
-  icon: string;
-  label: { kids: string; teens: string };
-  description: { kids: string; teens: string };
-}[] = [
-  {
-    id: 'incontinence',
-    icon: '💧',
-    label: {
-      kids: 'Daytime accidents',
-      teens: 'Urinary incontinence',
-    },
-    description: {
-      kids: "Sometimes I have accidents during the day when I don't mean to.",
-      teens: 'Occasional bladder leaks during daily activities.',
-    },
-  },
-  {
-    id: 'enuresis',
-    icon: '🌙',
-    label: {
-      kids: 'Bedwetting',
-      teens: 'Bedwetting',
-    },
-    description: {
-      kids: 'Sometimes I have accidents at night while sleeping.',
-      teens: 'Involuntary urination during sleep (nocturnal enuresis).',
-    },
-  },
-  {
-    id: 'constipation',
-    icon: '🌿',
-    label: {
-      kids: 'Constipation',
-      teens: 'Constipation',
-    },
-    description: {
-      kids: "It's hard to go to the bathroom, or it doesn't happen very often.",
-      teens: 'Infrequent or difficult bowel movements.',
-    },
-  },
+const CONDITION_IDS: { id: Condition; icon: string }[] = [
+  { id: 'incontinence', icon: '💧' },
+  { id: 'enuresis', icon: '🌙' },
+  { id: 'constipation', icon: '🌿' },
 ];
 
 export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
   const ageMode = useAppStore((s) => s.ageMode) as AgeMode;
   const selectConditions = useAppStore((s) => s.selectConditions);
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<Condition[]>([]);
   const isKids = ageMode === 'kids';
 
@@ -95,7 +59,7 @@ export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        {isKids ? 'What do you need help with?' : 'What brings you here?'}
+        {t(`pathway_selector.heading_${ageMode}`)}
       </motion.h2>
 
       <motion.p
@@ -104,14 +68,14 @@ export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
       >
-        {isKids
-          ? "Pick everything that sounds like you. It's okay — lots of kids deal with these things!"
-          : 'Select all that apply. This personalizes your exercise program.'}
+        {t(`pathway_selector.instruction_${ageMode}`)}
       </motion.p>
 
       <div className="space-y-3 mb-8" role="group" aria-label="Select your conditions">
-        {CONDITIONS.map((condition, i) => {
+        {CONDITION_IDS.map((condition, i) => {
           const isSelected = selected.includes(condition.id);
+          const label = t(`pathway_selector.${condition.id}_${ageMode}`);
+          const description = t(`pathway_selector.${condition.id}_desc_${ageMode}`);
           return (
             <motion.button
               key={condition.id}
@@ -127,7 +91,7 @@ export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
               whileTap={{ scale: 0.98 }}
               role="checkbox"
               aria-checked={isSelected}
-              aria-label={isKids ? condition.label.kids : condition.label.teens}
+              aria-label={label}
             >
               <div className="flex items-start gap-4">
                 {/* Checkbox indicator */}
@@ -170,11 +134,11 @@ export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
                     <span
                       className={`font-bold text-[var(--color-text)] ${isKids ? 'text-lg' : 'text-base'}`}
                     >
-                      {isKids ? condition.label.kids : condition.label.teens}
+                      {label}
                     </span>
                   </div>
                   <p className={`text-[var(--color-text-secondary)] mt-1 ${isKids ? 'text-base' : 'text-sm'}`}>
-                    {isKids ? condition.description.kids : condition.description.teens}
+                    {description}
                   </p>
                 </div>
               </div>
@@ -195,13 +159,9 @@ export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
           onClick={handleContinue}
           disabled={selected.length === 0}
         >
-          {isKids
-            ? selected.length === 0
-              ? 'Pick at least one to continue'
-              : "Let's go! 🌟"
-            : selected.length === 0
-            ? 'Select at least one to continue'
-            : 'Continue'}
+          {selected.length === 0
+            ? t(`pathway_selector.continue_${ageMode}_none`)
+            : t(`pathway_selector.continue_${ageMode}_selected`)}
         </Button>
       </motion.div>
 
@@ -212,9 +172,7 @@ export default function PathwaySelector({ onComplete }: PathwaySelectorProps) {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
       >
-        {isKids
-          ? "Don't worry — you can always change this later!"
-          : 'You can update your selections anytime in settings.'}
+        {t(`pathway_selector.reassurance_${ageMode}`)}
       </motion.p>
     </div>
   );

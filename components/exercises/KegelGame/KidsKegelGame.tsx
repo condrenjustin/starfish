@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { KegelGameProps } from './KegelGame';
+import { useTranslation } from '@/hooks/useTranslation';
 import Button from '@/components/ui/Button';
 
 type GamePhase = 'ready' | 'playing' | 'rest' | 'results';
@@ -20,6 +21,7 @@ export default function KidsKegelGame({
   gameConfig,
   onComplete,
 }: KegelGameProps) {
+  const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animFrameRef = useRef<number>(0);
 
@@ -344,16 +346,16 @@ export default function KidsKegelGame({
             exit={{ opacity: 0 }}
           >
             <h3 className="text-2xl font-bold text-[var(--color-secondary)] mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
-              Starfish Jump! 🌊
+              {t('kegel_game_kids.title')}
             </h3>
             <p className="text-[var(--color-text-secondary)] mb-2 max-w-sm">
-              Help the starfish jump over obstacles! Press and hold the button when you see <strong>&quot;Squeeze!&quot;</strong> and let go when you see <strong>&quot;Release!&quot;</strong>
+              {t('kegel_game_kids.instructions')}
             </p>
             <p className="text-sm text-[var(--color-text-muted)] mb-6">
-              {reps} jumps · {sets > 1 ? `${sets} rounds` : '1 round'}
+              {t('kegel_game_kids.reps_rounds', { reps, rounds: sets > 1 ? `${sets} rounds` : '1 round' })}
             </p>
             <Button size="lg" onClick={handleStart}>
-              Play! 🎮
+              {t('kegel_game_kids.play')}
             </Button>
           </motion.div>
         )}
@@ -377,7 +379,7 @@ export default function KidsKegelGame({
               initial={{ scale: 1.2 }}
               animate={{ scale: 1 }}
             >
-              {currentAction === 'squeeze' ? 'Squeeze! 💪' : 'Release! 😌'}
+              {currentAction === 'squeeze' ? t('kegel_game_kids.squeeze') : t('kegel_game_kids.release')}
             </motion.div>
 
             {/* Canvas */}
@@ -404,13 +406,12 @@ export default function KidsKegelGame({
               whileTap={{ scale: 0.9 }}
               aria-label="Squeeze and hold for kegel exercise"
             >
-              {isSqueezed ? 'Squeezing! 💪' : 'Hold to Squeeze'}
+              {isSqueezed ? t('kegel_game_kids.button_active') : t('kegel_game_kids.button_ready')}
             </motion.button>
 
             {/* Progress */}
             <p className="text-xs text-[var(--color-text-muted)] mt-3">
-              {sets > 1 ? `Round ${currentSet}/${sets} · ` : ''}
-              Action {Math.min(actionIndex + 1, pattern.current.length)}/{pattern.current.length}
+              {t('kegel_game_kids.progress', { setsText: sets > 1 ? `Round ${currentSet}/${sets} · ` : '', current: Math.min(actionIndex + 1, pattern.current.length), total: pattern.current.length })}
             </p>
           </motion.div>
         )}
@@ -424,11 +425,11 @@ export default function KidsKegelGame({
             exit={{ opacity: 0 }}
           >
             <h3 className="text-xl font-bold text-[var(--color-success)] mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
-              Great round! Take a break 😌
+              {t('kegel_game_kids.rest_title')}
             </h3>
             <p className="text-4xl font-bold text-[var(--color-text)] mb-2">{restTime}</p>
             <p className="text-sm text-[var(--color-text-muted)]">
-              Round {currentSet + 1} starting soon...
+              {t('kegel_game_kids.rest_text', { current: currentSet + 1 })}
             </p>
           </motion.div>
         )}
@@ -441,7 +442,7 @@ export default function KidsKegelGame({
             animate={{ opacity: 1, scale: 1 }}
           >
             <h3 className="text-2xl font-bold text-[var(--color-secondary)] mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
-              {starsEarned === 3 ? 'Perfect! 🌟' : starsEarned === 2 ? 'Great Job! ⭐' : 'Nice Try! 💪'}
+              {starsEarned === 3 ? t('kegel_game_kids.results_perfect') : starsEarned === 2 ? t('kegel_game_kids.results_great') : t('kegel_game_kids.results_nice')}
             </h3>
 
             {/* Stars */}
@@ -459,17 +460,17 @@ export default function KidsKegelGame({
               ))}
             </div>
 
-            <p className="text-lg font-bold text-[var(--color-text)] mb-1">Score: {score}</p>
+            <p className="text-lg font-bold text-[var(--color-text)] mb-1">{t('kegel_game_kids.results_score', { score })}</p>
             <p className="text-sm text-[var(--color-text-muted)] mb-6">
-              {hitCount} good squeezes!
+              {t('kegel_game_kids.results_squeezes', { count: hitCount })}
             </p>
 
             <div className="flex gap-3 justify-center">
               <Button onClick={handleFinish}>
-                Continue 🎉
+                {t('kegel_game_kids.continue')}
               </Button>
               <Button variant="outline" onClick={handleStart}>
-                Play Again 🔄
+                {t('kegel_game_kids.play_again')}
               </Button>
             </div>
           </motion.div>

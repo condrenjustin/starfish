@@ -4,8 +4,10 @@ import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { generateDailySession, getDayNumber } from '@/lib/session';
 import { Exercise } from '@/lib/types';
+import { rtlX } from '@/lib/i18n';
 import Container from '@/components/ui/Container';
 import ExercisePlayer from '@/components/exercises/ExercisePlayer';
 import SessionComplete from '@/components/program/SessionComplete';
@@ -25,6 +27,7 @@ export default function SessionPage() {
   const selectedConditions = useAppStore((s) => s.selectedConditions);
   const currentPhase = useAppStore((s) => s.currentPhase);
   const programStartDate = useAppStore((s) => s.programStartDate);
+  const { t, language } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const [sessionState, setSessionState] = useState<SessionState>('overview');
@@ -34,8 +37,8 @@ export default function SessionPage() {
 
   const session = useMemo(() => {
     if (selectedConditions.length === 0) return null;
-    return generateDailySession(dayNumber, selectedConditions, currentPhase);
-  }, [dayNumber, selectedConditions, currentPhase]);
+    return generateDailySession(dayNumber, selectedConditions, currentPhase, language);
+  }, [dayNumber, selectedConditions, currentPhase, language]);
 
   // Flatten all exercises into a sequence
   const exerciseSequence: SessionExercise[] = useMemo(() => {
@@ -51,10 +54,10 @@ export default function SessionPage() {
     return (
       <Container size="sm" className="py-12 text-center">
         <p className="text-[var(--color-text-muted)]">
-          No session available. Please select your conditions first.
+          {t('session.no_session')}
         </p>
         <Button className="mt-4" onClick={() => router.push('/program')}>
-          Go to Program
+          {t('session.go_to_program')}
         </Button>
       </Container>
     );
@@ -76,11 +79,8 @@ export default function SessionPage() {
     handleExerciseComplete();
   };
 
-  const sectionLabels = {
-    warmup: isKids ? '🌅 Warm Up' : 'Warm Up',
-    core: isKids ? '💪 Main Exercise' : 'Core Exercise',
-    cooldown: isKids ? '🌙 Cool Down' : 'Cool Down',
-  };
+  const sectionKey = (section: 'warmup' | 'core' | 'cooldown') =>
+    t(`session.${section}_${ageMode}`);
 
   return (
     <>
@@ -100,10 +100,10 @@ export default function SessionPage() {
                   className={`font-bold text-[var(--color-text)] mt-4 mb-2 ${isKids ? 'text-2xl' : 'text-xl'}`}
                   style={{ fontFamily: 'var(--font-heading)' }}
                 >
-                  {isKids ? "Today's Session" : "Today's Session"}
+                  {t(`session.overview_title_${ageMode}`)}
                 </h1>
                 <p className="text-[var(--color-text-secondary)]">
-                  Day {dayNumber} · {session.estimatedMinutes} min · {totalExercises} exercises
+                  {t('session.overview_day_info', { dayNumber, minutes: session.estimatedMinutes, count: totalExercises })}
                 </p>
               </div>
 
@@ -116,7 +116,7 @@ export default function SessionPage() {
                   return (
                     <div key={section}>
                       <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-medium mb-2">
-                        {sectionLabels[section]}
+                        {sectionKey(section)}
                       </p>
                       <div className="space-y-1.5">
                         {exercises.map((item, i) => (
@@ -139,7 +139,7 @@ export default function SessionPage() {
               </div>
 
               <Button size="lg" fullWidth onClick={() => setSessionState('playing')}>
-                {isKids ? "Let's Start! 🚀" : 'Begin Session'}
+                {t(`session.start_${ageMode}`)}
               </Button>
 
               <Button
@@ -149,7 +149,7 @@ export default function SessionPage() {
                 className="mt-3"
                 onClick={() => router.push('/program')}
               >
-                {isKids ? 'Maybe Later' : 'Back'}
+                {t(`session.back_${ageMode}`)}
               </Button>
             </Container>
           </motion.div>
@@ -159,9 +159,9 @@ export default function SessionPage() {
         {sessionState === 'playing' && currentItem && (
           <motion.div
             key={`exercise-${currentExerciseIndex}`}
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: rtlX(30, language) }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -30 }}
+            exit={{ opacity: 0, x: rtlX(-30, language) }}
             transition={{ duration: 0.3 }}
           >
             <Container size="sm" className="py-4">
@@ -169,7 +169,7 @@ export default function SessionPage() {
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-medium">
-                    {sectionLabels[currentItem.section]}
+                    {sectionKey(currentItem.section)}
                   </span>
                   <span className="text-xs text-[var(--color-text-muted)]">
                     {currentExerciseIndex + 1} / {totalExercises}
@@ -181,7 +181,7 @@ export default function SessionPage() {
                   aria-valuenow={currentExerciseIndex + 1}
                   aria-valuemin={1}
                   aria-valuemax={totalExercises}
-                  aria-label={`Exercise ${currentExerciseIndex + 1} of ${totalExercises}`}
+                  aria-label={t('session.progress_exercise', { current: currentExerciseIndex + 1, total: totalExercises })}
                 >
                   <motion.div
                     className="h-full rounded-full bg-[var(--color-primary)]"

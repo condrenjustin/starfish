@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
+import { dirArrow, rtlX } from '@/lib/i18n';
 import { Exercise, Phase, AgeMode } from '@/lib/types';
 import { getExerciseConfig } from '@/lib/progression';
 import Timer from './Timer';
@@ -29,6 +31,7 @@ export default function ExercisePlayer({
 }: ExercisePlayerProps) {
   const ageMode = useAppStore((s) => s.ageMode) as AgeMode;
   const earnBadge = useAppStore((s) => s.earnBadge);
+  const { t, language } = useTranslation();
   const isKids = ageMode === 'kids';
   const [state, setState] = useState<PlayerState>('instructions');
   const [currentStep, setCurrentStep] = useState(0);
@@ -45,11 +48,11 @@ export default function ExercisePlayer({
   };
 
   const interactionLabels: Record<string, { icon: string; label: string }> = {
-    timer: { icon: '⏱️', label: 'Timed Hold' },
-    'rep-counter': { icon: '🔢', label: 'Rep Counter' },
-    'breathing-guide': { icon: '🌬️', label: 'Breathing Guide' },
-    game: { icon: '🎮', label: 'Kegel Game' },
-    static: { icon: '📖', label: 'Guide' },
+    timer: { icon: '⏱️', label: t('exercise_detail.timed_hold') },
+    'rep-counter': { icon: '🔢', label: t('exercise_detail.rep_counter') },
+    'breathing-guide': { icon: '🌬️', label: t('exercise_detail.breathing_guide') },
+    game: { icon: '🎮', label: t('exercise_detail.interactive_game') },
+    static: { icon: '📖', label: t('exercise_detail.educational_guide') },
   };
 
   const interactionInfo = interactionLabels[exercise.interaction.type] || interactionLabels.static;
@@ -68,7 +71,7 @@ export default function ExercisePlayer({
             onClick={onSkip}
             className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] transition-colors"
           >
-            Skip →
+            {t('exercise_player.skip')} {dirArrow('forward', language)}
           </button>
         )}
       </div>
@@ -78,9 +81,9 @@ export default function ExercisePlayer({
         {state === 'instructions' && (
           <motion.div
             key="instructions"
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: rtlX(20, language) }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
+            exit={{ opacity: 0, x: rtlX(-20, language) }}
             transition={{ duration: 0.3 }}
             className="flex-1"
           >
@@ -100,7 +103,7 @@ export default function ExercisePlayer({
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-3">
                   <p className="text-sm text-[var(--color-text-muted)]">
-                    Step {currentStep + 1} of {instructions.steps.length}
+                    {t('exercise_player.instructions_step', { current: currentStep + 1, total: instructions.steps.length })}
                   </p>
                   {/* Step dots */}
                   <div className="flex gap-1">
@@ -138,7 +141,7 @@ export default function ExercisePlayer({
                       size="md"
                       onClick={() => setCurrentStep((s) => s - 1)}
                     >
-                      ← Back
+                      {dirArrow('back', language)} {t('exercise_player.back')}
                     </Button>
                   )}
                   {currentStep < instructions.steps.length - 1 ? (
@@ -147,7 +150,7 @@ export default function ExercisePlayer({
                       className="flex-1"
                       onClick={() => setCurrentStep((s) => s + 1)}
                     >
-                      Next Step →
+                      {t('exercise_player.next_step')} {dirArrow('forward', language)}
                     </Button>
                   ) : (
                     <Button
@@ -156,8 +159,8 @@ export default function ExercisePlayer({
                       onClick={() => setState('active')}
                     >
                       {exercise.interaction.type === 'static'
-                        ? "I'm Done! ✓"
-                        : "Start Exercise! 🚀"}
+                        ? t('exercise_player.done_kids')
+                        : t('exercise_player.start_exercise_kids')}
                     </Button>
                   )}
                 </div>
@@ -192,8 +195,8 @@ export default function ExercisePlayer({
                   }}
                 >
                   {exercise.interaction.type === 'static'
-                    ? 'Mark Complete'
-                    : 'Start Exercise'}
+                    ? t('exercise_player.done_teens')
+                    : t('exercise_player.start_exercise_teens')}
                 </Button>
               </div>
             )}
@@ -202,7 +205,7 @@ export default function ExercisePlayer({
             {instructions.tips.length > 0 && (
               <div className="p-4 rounded-[var(--radius-md)] bg-[var(--color-primary)]/5 border border-[var(--color-primary)]/10">
                 <h3 className="text-sm font-semibold text-[var(--color-text)] mb-2">
-                  {isKids ? '💡 Tips' : 'Tips'}
+                  {t(`exercise_player.tips_heading_${ageMode}`)}
                 </h3>
                 <ul className="space-y-1">
                   {instructions.tips.map((tip, i) => (
@@ -221,9 +224,9 @@ export default function ExercisePlayer({
         {state === 'active' && (
           <motion.div
             key="active"
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: rtlX(20, language) }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
+            exit={{ opacity: 0, x: rtlX(-20, language) }}
             transition={{ duration: 0.3 }}
             className="flex-1 flex flex-col items-center justify-center py-8"
           >
@@ -281,7 +284,7 @@ export default function ExercisePlayer({
             {exercise.interaction.type === 'static' && (
               <div className="text-center p-8">
                 <Button size="lg" onClick={handleInteractionComplete}>
-                  {isKids ? "I'm Done! ✓" : 'Mark Complete'}
+                  {t(`exercise_player.done_${ageMode}`)}
                 </Button>
               </div>
             )}
@@ -311,10 +314,10 @@ export default function ExercisePlayer({
                   className="text-2xl font-bold text-[var(--color-secondary)] mt-4 mb-2"
                   style={{ fontFamily: 'var(--font-heading)' }}
                 >
-                  Great job! 🌟
+                  {t('exercise_player.great_job_kids')}
                 </h3>
                 <p className="text-[var(--color-text-secondary)] mb-6">
-                  You finished {exercise.name}!
+                  {t('exercise_player.great_job_message', { exerciseName: exercise.name })}
                 </p>
               </>
             ) : (
@@ -333,16 +336,16 @@ export default function ExercisePlayer({
                   className="text-lg font-bold text-[var(--color-text)] mb-1"
                   style={{ fontFamily: 'var(--font-heading)' }}
                 >
-                  {exercise.name} — Complete
+                  {t('exercise_player.complete_message_teens', { exerciseName: exercise.name })}
                 </h3>
                 <p className="text-sm text-[var(--color-text-secondary)] mb-6">
-                  Nice work.
+                  {t('exercise_player.nice_work_teens')}
                 </p>
               </>
             )}
 
             <Button size="lg" onClick={handleDone}>
-              {isKids ? 'Next Exercise →' : 'Continue'}
+              {isKids ? t('exercise_player.next_exercise_kids') : t('exercise_player.continue_teens')}
             </Button>
           </motion.div>
         )}

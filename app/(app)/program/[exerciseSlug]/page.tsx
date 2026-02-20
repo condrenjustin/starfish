@@ -4,6 +4,7 @@ import { use, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getExerciseBySlug, getAllExercises } from '@/lib/exercises';
 import { getExerciseConfig } from '@/lib/progression';
 import Container from '@/components/ui/Container';
@@ -19,21 +20,22 @@ export default function ExerciseDetailPage({
   const router = useRouter();
   const ageMode = useAppStore((s) => s.ageMode);
   const currentPhase = useAppStore((s) => s.currentPhase);
+  const { t, language } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const [showPlayer, setShowPlayer] = useState(false);
 
-  const exercise = getExerciseBySlug(exerciseSlug);
+  const exercise = getExerciseBySlug(exerciseSlug, language);
 
   if (!exercise) {
     return (
       <Container size="sm" className="py-12 text-center">
-        <h1 className="text-xl font-bold text-[var(--color-text)]">Exercise not found</h1>
+        <h1 className="text-xl font-bold text-[var(--color-text)]">{t('exercise_detail.not_found')}</h1>
         <p className="text-[var(--color-text-secondary)] mt-2 mb-4">
-          We couldn&apos;t find that exercise.
+          {t('exercise_detail.not_found_desc')}
         </p>
         <Button variant="outline" onClick={() => router.push('/exercises')}>
-          Browse Exercises
+          {t('exercise_detail.browse')}
         </Button>
       </Container>
     );
@@ -43,19 +45,9 @@ export default function ExerciseDetailPage({
   const config = getExerciseConfig(exercise, currentPhase);
 
   // Find next/prev exercises for navigation
-  const allExercises = getAllExercises();
+  const allExercises = getAllExercises(language);
   const currentIdx = allExercises.findIndex((e) => e.slug === exerciseSlug);
   const nextExercise = currentIdx < allExercises.length - 1 ? allExercises[currentIdx + 1] : null;
-
-  const interactionLabels: Record<string, { icon: string; label: string; color: string }> = {
-    timer: { icon: '⏱️', label: 'Timed Hold', color: 'bg-blue-100 text-blue-700' },
-    'rep-counter': { icon: '🔢', label: 'Rep Counter', color: 'bg-green-100 text-green-700' },
-    'breathing-guide': { icon: '🌬️', label: 'Breathing Guide', color: 'bg-teal-100 text-teal-700' },
-    game: { icon: '🎮', label: 'Interactive Game', color: 'bg-purple-100 text-purple-700' },
-    static: { icon: '📖', label: 'Educational Guide', color: 'bg-gray-100 text-gray-600' },
-  };
-
-  const interactionInfo = interactionLabels[exercise.interaction.type] || interactionLabels.static;
 
   // Show the full exercise player
   if (showPlayer) {
@@ -66,10 +58,10 @@ export default function ExerciseDetailPage({
           onClick={() => setShowPlayer(false)}
           className="mb-4 flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flip-rtl">
             <path d="M10 4L6 8L10 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Back to details
+          {t('exercise_detail.back_details')}
         </button>
 
         <ExercisePlayer
@@ -94,18 +86,33 @@ export default function ExerciseDetailPage({
       <button
         onClick={() => router.back()}
         className="mb-6 flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors"
-        aria-label="Go back"
+        aria-label={t('exercise_detail.back')}
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flip-rtl">
           <path d="M10 4L6 8L10 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        Back
+        {t('exercise_detail.back')}
       </button>
 
       {/* Exercise header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-3 ${interactionInfo.color}`}>
-          {interactionInfo.icon} {interactionInfo.label}
+        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-3 ${
+          exercise.interaction.type === 'timer' ? 'bg-blue-100 text-blue-700' :
+          exercise.interaction.type === 'rep-counter' ? 'bg-green-100 text-green-700' :
+          exercise.interaction.type === 'breathing-guide' ? 'bg-teal-100 text-teal-700' :
+          exercise.interaction.type === 'game' ? 'bg-purple-100 text-purple-700' :
+          'bg-gray-100 text-gray-600'
+        }`}>
+          {exercise.interaction.type === 'timer' ? '⏱️' :
+           exercise.interaction.type === 'rep-counter' ? '🔢' :
+           exercise.interaction.type === 'breathing-guide' ? '🌬️' :
+           exercise.interaction.type === 'game' ? '🎮' : '📖'}{' '}
+          {t(`exercise_detail.${
+            exercise.interaction.type === 'timer' ? 'timed_hold' :
+            exercise.interaction.type === 'rep-counter' ? 'rep_counter' :
+            exercise.interaction.type === 'breathing-guide' ? 'breathing_guide' :
+            exercise.interaction.type === 'game' ? 'interactive_game' : 'educational_guide'
+          }`)}
         </span>
 
         <h1
@@ -128,15 +135,15 @@ export default function ExerciseDetailPage({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          {config.inhaleSeconds && <ConfigPill label="Inhale" value={`${config.inhaleSeconds}s`} />}
-          {config.exhaleSeconds && <ConfigPill label="Exhale" value={`${config.exhaleSeconds}s`} />}
-          {config.cycles && <ConfigPill label="Cycles" value={`${config.cycles}`} />}
-          {config.holdSeconds && !config.inhaleSeconds && <ConfigPill label="Hold" value={`${config.holdSeconds}s`} />}
-          {config.restSeconds && <ConfigPill label="Rest" value={`${config.restSeconds}s`} />}
-          {config.reps && <ConfigPill label="Reps" value={`${config.reps}`} />}
-          {config.sets && config.sets > 1 && <ConfigPill label="Sets" value={`${config.sets}`} />}
+          {config.inhaleSeconds && <ConfigPill label={t('exercise_detail.inhale_label')} value={`${config.inhaleSeconds}s`} />}
+          {config.exhaleSeconds && <ConfigPill label={t('exercise_detail.exhale_label')} value={`${config.exhaleSeconds}s`} />}
+          {config.cycles && <ConfigPill label={t('exercise_detail.cycles_label')} value={`${config.cycles}`} />}
+          {config.holdSeconds && !config.inhaleSeconds && <ConfigPill label={t('exercise_detail.hold_label')} value={`${config.holdSeconds}s`} />}
+          {config.restSeconds && <ConfigPill label={t('exercise_detail.rest_label')} value={`${config.restSeconds}s`} />}
+          {config.reps && <ConfigPill label={t('exercise_detail.reps_label')} value={`${config.reps}`} />}
+          {config.sets && config.sets > 1 && <ConfigPill label={t('exercise_detail.sets_label')} value={`${config.sets}`} />}
           <span className="px-3 py-1.5 rounded-[var(--radius-md)] text-xs text-[var(--color-text-muted)] bg-[var(--color-surface)] capitalize">
-            {currentPhase} phase
+            {currentPhase} {t('exercise_detail.phase_suffix')}
           </span>
         </motion.div>
       )}
@@ -154,8 +161,8 @@ export default function ExerciseDetailPage({
           onClick={() => setShowPlayer(true)}
         >
           {exercise.interaction.type === 'static'
-            ? isKids ? 'Read the Guide 📖' : 'View Guide'
-            : isKids ? 'Start Exercise! 🚀' : 'Start Exercise'}
+            ? t(`exercise_detail.read_guide_${ageMode}`)
+            : t(`exercise_detail.start_exercise_${ageMode}`)}
         </Button>
       </motion.div>
 
@@ -170,7 +177,7 @@ export default function ExerciseDetailPage({
           className={`font-semibold text-[var(--color-text)] mb-4 ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'How to do it:' : 'Instructions'}
+          {t(`exercise_detail.how_to_title_${ageMode}`)}
         </h2>
         <ol className="space-y-3" role="list">
           {instructions.steps.map((step, i) => (
@@ -194,7 +201,7 @@ export default function ExerciseDetailPage({
         transition={{ delay: 0.3 }}
       >
         <h3 className={`font-semibold text-[var(--color-text)] mb-3 ${isKids ? 'text-base' : 'text-sm'}`}>
-          {isKids ? '💡 Helpful Tips' : 'Tips'}
+          {t(`exercise_detail.tips_heading_${ageMode}`)}
         </h3>
         <ul className="space-y-2" role="list">
           {instructions.tips.map((tip, i) => (
@@ -215,7 +222,7 @@ export default function ExerciseDetailPage({
           transition={{ delay: 0.35 }}
         >
           <h3 className="font-semibold text-[var(--color-text)] mb-2 text-base">
-            👨‍👩‍👧 Notes for Parents
+            {t('exercise_detail.parent_notes')}
           </h3>
           <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
             {instructions.parentNotes}
@@ -232,15 +239,15 @@ export default function ExerciseDetailPage({
           transition={{ delay: 0.35 }}
         >
           <summary className="px-4 py-3 text-sm font-medium text-[var(--color-text-secondary)] cursor-pointer hover:bg-[var(--color-surface)] transition-colors">
-            Clinical information
+            {t('exercise_detail.clinical_info')}
           </summary>
           <div className="px-4 pb-4 text-sm text-[var(--color-text-muted)] space-y-2">
-            <p><strong>Target muscles:</strong> {exercise.clinical.targetMuscles.join(', ')}</p>
-            <p><strong>Purpose:</strong> {exercise.clinical.purpose}</p>
+            <p><strong>{t('exercise_detail.clinical_target')}</strong> {exercise.clinical.targetMuscles.join(', ')}</p>
+            <p><strong>{t('exercise_detail.clinical_purpose')}</strong> {exercise.clinical.purpose}</p>
             {exercise.clinical.contraindications && (
-              <p><strong>Contraindications:</strong> {exercise.clinical.contraindications.join(', ')}</p>
+              <p><strong>{t('exercise_detail.clinical_contraindications')}</strong> {exercise.clinical.contraindications.join(', ')}</p>
             )}
-            <p className="text-xs"><strong>Source:</strong> {exercise.clinical.source}</p>
+            <p className="text-xs"><strong>{t('exercise_detail.clinical_source')}</strong> {exercise.clinical.source}</p>
           </div>
         </motion.details>
       )}

@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import StarfishMascot from '@/components/ui/StarfishMascot';
@@ -16,6 +17,7 @@ export default function ProgramPage() {
   const ageMode = useAppStore((s) => s.ageMode);
   const selectedConditions = useAppStore((s) => s.selectedConditions);
   const currentStreak = useAppStore((s) => s.currentStreak);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   // If no conditions selected, show pathway selector
@@ -41,13 +43,11 @@ export default function ProgramPage() {
             className={`font-bold text-[var(--color-text)] ${isKids ? 'text-2xl' : 'text-xl'}`}
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            {isKids ? "Let's get moving!" : 'My Program'}
+            {t(`program.greeting_${ageMode}`)}
           </h1>
           {currentStreak > 0 && (
             <p className="text-[var(--color-text-secondary)] text-sm mt-0.5">
-              {isKids
-                ? `🔥 ${currentStreak} day streak — amazing!`
-                : `${currentStreak} day streak`}
+              {t(`program.streak_${ageMode}`, { count: currentStreak })}
             </p>
           )}
         </div>
@@ -75,7 +75,7 @@ export default function ProgramPage() {
               fullWidth
               onClick={() => router.push('/exercises')}
             >
-              {isKids ? '📚 All Exercises' : 'Exercise Library'}
+              {t(`program.all_exercises_${ageMode}`)}
             </Button>
 
             <Button
@@ -84,7 +84,7 @@ export default function ProgramPage() {
               fullWidth
               onClick={() => router.push('/progress')}
             >
-              {isKids ? '⭐ My Progress' : 'View Progress'}
+              {t(`program.progress_${ageMode}`)}
             </Button>
           </div>
 
@@ -101,10 +101,10 @@ export default function ProgramPage() {
                 className="mt-2 text-base font-bold text-[var(--color-text)]"
                 style={{ fontFamily: 'var(--font-heading)' }}
               >
-                Starfish are strong — and so are you!
+                {t('program.encouragement_heading')}
               </p>
               <p className="text-sm text-[var(--color-text-secondary)] mt-1">
-                Lots of kids do these exercises.
+                {t('program.encouragement_text')}
               </p>
             </motion.div>
           )}

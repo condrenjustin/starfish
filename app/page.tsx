@@ -8,20 +8,30 @@ import Button from '@/components/ui/Button';
 import Container from '@/components/ui/Container';
 import PathwaySelector from '@/components/program/PathwaySelector';
 import { useAppStore } from '@/stores/useAppStore';
-import { AgeMode } from '@/lib/types';
+import { useTranslation } from '@/hooks/useTranslation';
+import { LANGUAGE_CONFIG, dirArrow } from '@/lib/i18n';
+import { AgeMode, Language } from '@/lib/types';
 
-type OnboardingStep = 'welcome' | 'age-select' | 'pathway' | 'ready';
+type OnboardingStep = 'welcome' | 'language' | 'age-select' | 'pathway' | 'ready';
 
 export default function LandingPage() {
   const router = useRouter();
   const ageMode = useAppStore((s) => s.ageMode);
   const setAgeMode = useAppStore((s) => s.setAgeMode);
+  const language = useAppStore((s) => s.language);
+  const setLanguage = useAppStore((s) => s.setLanguage);
   const selectedConditions = useAppStore((s) => s.selectedConditions);
   const [step, setStep] = useState<OnboardingStep>('welcome');
   const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const { t } = useTranslation();
 
   // Returning user — skip to program
   const isReturningUser = ageMode && selectedConditions.length > 0;
+
+  const handleLanguageSelect = (lang: Language) => {
+    setLanguage(lang);
+    setStep('age-select');
+  };
 
   const handleModeSelect = (mode: AgeMode) => {
     setAgeMode(mode);
@@ -36,15 +46,17 @@ export default function LandingPage() {
     router.push('/program');
   };
 
-  // Auto-advance from welcome to age-select
+  // Auto-advance from welcome to language selection
   useEffect(() => {
     if (step === 'welcome') {
-      const timer = setTimeout(() => setStep('age-select'), 100);
+      const timer = setTimeout(() => setStep('language'), 100);
       return () => clearTimeout(timer);
     }
   }, [step]);
 
   const isKids = ageMode === 'kids';
+  const fwdArrow = dirArrow('forward', language);
+  const backArrow = dirArrow('back', language);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -60,10 +72,10 @@ export default function LandingPage() {
       >
         <Container size="sm" className="py-8 md:py-12">
           <AnimatePresence mode="wait">
-            {/* Step: Age Selection (combined with welcome) */}
-            {step === 'age-select' && (
+            {/* Step: Language Selection */}
+            {step === 'language' && (
               <motion.div
-                key="age-select"
+                key="language"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
@@ -91,72 +103,41 @@ export default function LandingPage() {
                 </motion.h1>
 
                 <motion.p
-                  className="text-lg md:text-xl text-gray-600 mb-2"
+                  className="text-lg md:text-xl text-gray-600 mb-8"
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
                 >
-                  Pelvic floor exercises made easy
+                  {t('landing.lang_title')}
                 </motion.p>
 
-                <motion.p
-                  className="text-base text-gray-500 mb-10 max-w-lg mx-auto"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 }}
-                >
-                  Free, guided exercises for kids and teens dealing with
-                  incontinence, bedwetting, or constipation.
-                  {' '}You&apos;re not alone — and we&apos;re here to help!
-                </motion.p>
-
-                {/* Age mode cards */}
+                {/* Language cards */}
                 <motion.div
                   className="flex flex-col sm:flex-row gap-4 justify-center items-stretch"
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35 }}
                 >
-                  <motion.button
-                    onClick={() => handleModeSelect('kids')}
-                    className="flex-1 max-w-sm p-6 rounded-2xl bg-white border-2 border-sky-200 hover:border-sky-400 shadow-md hover:shadow-lg transition-all text-left group"
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-3xl">🌊</span>
-                      <StarfishMascot size={32} expression="happy" animate={false} />
-                    </div>
-                    <div className="text-lg font-bold text-sky-600 group-hover:text-sky-700">
-                      I&apos;m a Parent
-                    </div>
-                    <div className="text-sm text-gray-500 mt-1">
-                      For kids ages 7–12, guided by a parent or caregiver
-                    </div>
-                    <div className="mt-3 text-xs text-sky-400 font-medium">
-                      Fun, colorful, character-guided experience →
-                    </div>
-                  </motion.button>
-
-                  <motion.button
-                    onClick={() => handleModeSelect('teens')}
-                    className="flex-1 max-w-sm p-6 rounded-2xl bg-white border-2 border-purple-200 hover:border-purple-400 shadow-md hover:shadow-lg transition-all text-left group"
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-3xl">✨</span>
-                    </div>
-                    <div className="text-lg font-bold text-purple-600 group-hover:text-purple-700">
-                      I&apos;m a Teen
-                    </div>
-                    <div className="text-sm text-gray-500 mt-1">
-                      For teens ages 13–16, self-directed
-                    </div>
-                    <div className="mt-3 text-xs text-purple-400 font-medium">
-                      Clean, minimal, private experience →
-                    </div>
-                  </motion.button>
+                  {(['en', 'es', 'yi'] as Language[]).map((lang) => {
+                    const config = LANGUAGE_CONFIG[lang];
+                    return (
+                      <motion.button
+                        key={lang}
+                        onClick={() => handleLanguageSelect(lang)}
+                        className="flex-1 max-w-xs p-5 rounded-2xl bg-white border-2 border-gray-200 hover:border-orange-400 shadow-md hover:shadow-lg transition-all group"
+                        whileHover={{ scale: 1.03, y: -4 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <div className="text-3xl mb-2" aria-hidden="true">🌐</div>
+                        <div className="text-lg font-bold text-gray-700 group-hover:text-orange-600">
+                          {config.nativeName}
+                        </div>
+                        <div className="text-sm text-gray-400 mt-1">
+                          {config.name}
+                        </div>
+                      </motion.button>
+                    );
+                  })}
                 </motion.div>
 
                 {/* Returning user */}
@@ -168,10 +149,107 @@ export default function LandingPage() {
                     transition={{ delay: 0.5 }}
                   >
                     <Button variant="ghost" onClick={() => router.push('/program')}>
-                      Continue where you left off →
+                      {t('landing.continue_button')} {fwdArrow}
                     </Button>
                   </motion.div>
                 )}
+              </motion.div>
+            )}
+
+            {/* Step: Age Selection */}
+            {step === 'age-select' && (
+              <motion.div
+                key="age-select"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="text-center"
+              >
+                {/* Back to language */}
+                <button
+                  onClick={() => setStep('language')}
+                  className="mb-6 text-sm text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  {backArrow} {t('landing.back_button')}
+                </button>
+
+                <motion.h1
+                  className="text-5xl md:text-6xl font-extrabold text-orange-500 mb-3"
+                  style={{ fontFamily: "'Nunito', sans-serif" }}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 }}
+                >
+                  {t('landing.title')}
+                </motion.h1>
+
+                <motion.p
+                  className="text-lg md:text-xl text-gray-600 mb-2"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  {t('landing.subtitle')}
+                </motion.p>
+
+                <motion.p
+                  className="text-base text-gray-500 mb-10 max-w-lg mx-auto"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.25 }}
+                >
+                  {t('landing.description')}
+                </motion.p>
+
+                {/* Age mode cards */}
+                <motion.div
+                  className="flex flex-col sm:flex-row gap-4 justify-center items-stretch"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 }}
+                >
+                  <motion.button
+                    onClick={() => handleModeSelect('kids')}
+                    className="flex-1 max-w-sm p-6 rounded-2xl bg-white border-2 border-sky-200 hover:border-sky-400 shadow-md hover:shadow-lg transition-all text-start group"
+                    whileHover={{ scale: 1.03, y: -4 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-3xl">🌊</span>
+                      <StarfishMascot size={32} expression="happy" animate={false} />
+                    </div>
+                    <div className="text-lg font-bold text-sky-600 group-hover:text-sky-700">
+                      {t('landing.mode_kids_title')}
+                    </div>
+                    <div className="text-sm text-gray-500 mt-1">
+                      {t('landing.mode_kids_subtitle')}
+                    </div>
+                    <div className="mt-3 text-xs text-sky-400 font-medium">
+                      {t('landing.mode_kids_cta')} {fwdArrow}
+                    </div>
+                  </motion.button>
+
+                  <motion.button
+                    onClick={() => handleModeSelect('teens')}
+                    className="flex-1 max-w-sm p-6 rounded-2xl bg-white border-2 border-purple-200 hover:border-purple-400 shadow-md hover:shadow-lg transition-all text-start group"
+                    whileHover={{ scale: 1.03, y: -4 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-3xl">✨</span>
+                    </div>
+                    <div className="text-lg font-bold text-purple-600 group-hover:text-purple-700">
+                      {t('landing.mode_teens_title')}
+                    </div>
+                    <div className="text-sm text-gray-500 mt-1">
+                      {t('landing.mode_teens_subtitle')}
+                    </div>
+                    <div className="mt-3 text-xs text-purple-400 font-medium">
+                      {t('landing.mode_teens_cta')} {fwdArrow}
+                    </div>
+                  </motion.button>
+                </motion.div>
 
                 {/* Trust row */}
                 <motion.div
@@ -180,10 +258,10 @@ export default function LandingPage() {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 }}
                 >
-                  <span>✓ Free forever</span>
-                  <span>✓ No sign-up needed</span>
-                  <span>✓ Clinically informed</span>
-                  <span>✓ Private &amp; safe</span>
+                  <span>{t('landing.trust_free')}</span>
+                  <span>{t('landing.trust_signup')}</span>
+                  <span>{t('landing.trust_clinical')}</span>
+                  <span>{t('landing.trust_safe')}</span>
                 </motion.div>
 
                 {/* Disclaimer toggle */}
@@ -196,7 +274,7 @@ export default function LandingPage() {
                   aria-expanded={showDisclaimer}
                   aria-controls="medical-disclaimer"
                 >
-                  Medical disclaimer
+                  {t('landing.medical_disclaimer_button')}
                 </motion.button>
 
                 <AnimatePresence>
@@ -208,12 +286,9 @@ export default function LandingPage() {
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       role="region"
-                      aria-label="Medical disclaimer"
+                      aria-label={t('landing.medical_disclaimer_button')}
                     >
-                      Starfish provides educational exercise guidance and is not a substitute for
-                      medical advice. Consult your child&apos;s healthcare provider before beginning
-                      any exercise program. If your child experiences pain during any exercise,
-                      stop immediately and contact their provider.
+                      {t('landing.disclaimer_text')}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -236,7 +311,7 @@ export default function LandingPage() {
                   }}
                   className="mb-6 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors"
                 >
-                  ← Back
+                  {backArrow} {t('landing.back_button')}
                 </button>
 
                 <PathwaySelector onComplete={handlePathwayComplete} />
@@ -270,7 +345,7 @@ export default function LandingPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
                     >
-                      You&apos;re all set!
+                      {t('landing.ready_kids_title')}
                     </motion.h2>
 
                     <motion.p
@@ -279,7 +354,7 @@ export default function LandingPage() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 }}
                     >
-                      Your exercise program is ready.
+                      {t('landing.ready_kids_subtitle')}
                     </motion.p>
 
                     <motion.p
@@ -288,7 +363,7 @@ export default function LandingPage() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.35 }}
                     >
-                      Just 10–15 minutes a day can make a big difference!
+                      {t('landing.ready_kids_duration')}
                     </motion.p>
 
                     <motion.div
@@ -297,7 +372,7 @@ export default function LandingPage() {
                       transition={{ delay: 0.4 }}
                     >
                       <Button size="lg" onClick={handleStart}>
-                        Let&apos;s get started! 🌟
+                        {t('landing.ready_kids_cta')}
                       </Button>
                     </motion.div>
                   </>
@@ -322,7 +397,7 @@ export default function LandingPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
                     >
-                      Your program is ready
+                      {t('landing.ready_teens_title')}
                     </motion.h2>
 
                     <motion.p
@@ -331,7 +406,7 @@ export default function LandingPage() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 }}
                     >
-                      You&apos;ll start with Foundation phase exercises — about 10–15 minutes daily. Consistency matters more than intensity.
+                      {t('landing.ready_teens_subtitle')}
                     </motion.p>
 
                     <motion.div
@@ -340,7 +415,7 @@ export default function LandingPage() {
                       transition={{ delay: 0.4 }}
                     >
                       <Button size="lg" onClick={handleStart}>
-                        Get Started
+                        {t('landing.ready_teens_cta')}
                       </Button>
                     </motion.div>
                   </>

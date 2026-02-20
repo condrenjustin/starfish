@@ -1,0 +1,457 @@
+{
+  "belly-breathing": {
+    "name": "Respiracion abdominal",
+    "description": "Respiracion diafragmatica para relajar el suelo pelvico",
+    "instructions": {
+      "kids": {
+        "overview": "La respiracion abdominal ayuda a tu cuerpo a relajarse y hace que los musculos de tu suelo pelvico funcionen mejor. Es como inflar un globo en tu pancita!",
+        "steps": [
+          "Acuestate boca arriba con las rodillas dobladas y los pies planos en el suelo.",
+          "Pon una mano en tu pecho y otra en tu pancita.",
+          "Respira lentamente por la nariz. Siente como tu pancita sube como un globo que se infla!",
+          "Suelta el aire lentamente por la boca. Siente como tu pancita baja otra vez.",
+          "Intenta que la mano de tu pecho no se mueva. Solo la mano de tu pancita debe subir y bajar!",
+          "Sigue asi, despacito, como olas suaves del mar."
+        ],
+        "tips": [
+          "Imagina que tu pancita es un globo y lo estas llenando de aire poquito a poco.",
+          "Si tu pecho se mueve mucho, pon un peluche en tu pancita y mira como sube y baja!",
+          "Este ejercicio es genial para hacerlo antes de dormir."
+        ],
+        "parentNotes": "Ayude a su hijo/a a colocar las manos correctamente. El pecho debe permanecer relativamente quieto mientras la pancita sube y baja. Si tiene dificultades, un peluche pequeno en la pancita puede proporcionar retroalimentacion visual."
+      },
+      "teens": {
+        "overview": "La respiracion diafragmatica activa la respuesta de relajacion de tu cuerpo y ayuda a coordinar los musculos del suelo pelvico. Es la base de todos los demas ejercicios.",
+        "steps": [
+          "Acuestate boca arriba con las rodillas flexionadas y los pies planos en el suelo.",
+          "Coloca una mano sobre tu pecho y la otra sobre tu abdomen.",
+          "Inhala lentamente por la nariz, dirigiendo el aire hacia tu abdomen. Tu abdomen debe elevarse mientras el pecho permanece quieto.",
+          "Exhala lentamente por la boca, dejando que tu abdomen descienda de forma natural.",
+          "Concentrate en que la exhalacion sea un poco mas larga que la inhalacion.",
+          "Continua durante todos los ciclos de respiracion indicados."
+        ],
+        "tips": [
+          "Intenta una inhalacion de 4 tiempos y una exhalacion de 6 tiempos para empezar.",
+          "Si sientes mareo, vuelve a la respiracion normal e intenta con ciclos mas cortos.",
+          "Este ejercicio es util en cualquier momento en que sientas estres o tension."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["diafragma", "suelo pelvico", "transverso del abdomen"],
+      "purpose": "La respiracion diafragmatica promueve la relajacion y coordinacion del suelo pelvico. El suelo pelvico desciende con la inhalacion y asciende con la exhalacion, entrenando la conciencia y el control.",
+      "source": "Boston Children's Hospital Pelvic Floor PT Program"
+    }
+  },
+  "bridge-pose": {
+    "name": "Postura del puente",
+    "description": "Puente de gluteos con activacion del suelo pelvico para fortalecer el core y las caderas",
+    "instructions": {
+      "kids": {
+        "overview": "La postura del puente es como hacer un puente con tu cuerpo! Levantas las caderas bien alto y las sostienes ahi. Hace que los musculos de tu colita y tu pancita se pongan muy fuertes.",
+        "steps": [
+          "Acuestate boca arriba con las rodillas dobladas y los pies planos en el suelo, separados al ancho de tus caderas.",
+          "Pon los brazos estirados a los lados del cuerpo en el suelo.",
+          "Aprieta los musculos de tu colita y levanta lentamente las caderas hacia el techo.",
+          "Intenta hacer una linea recta desde tus hombros hasta tus rodillas. Como un puente!",
+          "Mantenlo arriba mientras cuentas!",
+          "Baja las caderas lentamente hasta el suelo.",
+          "Descansa un momento y vuelve a hacerlo!"
+        ],
+        "tips": [
+          "No subas las caderas demasiado alto. Solo haz una linea recta bien bonita.",
+          "Sigue respirando mientras mantienes el puente!",
+          "Aprieta los musculos de tu colita todo el tiempo que estes arriba."
+        ],
+        "parentNotes": "Indiquele a su hijo/a que 'apriete la colita' al subir. El suelo pelvico se contrae junto con los gluteos durante este ejercicio. Vigile que no arquee demasiado la espalda: el objetivo es una linea recta desde los hombros hasta las rodillas, no un arco exagerado."
+      },
+      "teens": {
+        "overview": "El puente de gluteos fortalece tus gluteos y activa tu suelo pelvico simultaneamente. Es uno de los ejercicios mas efectivos para desarrollar estabilidad pelvica.",
+        "steps": [
+          "Acuestate boca arriba con las rodillas flexionadas, pies planos y separados al ancho de las caderas.",
+          "Los brazos descansan a los lados, con las palmas hacia abajo.",
+          "Activa tu suelo pelvico y gluteos, luego empuja a traves de los talones para elevar las caderas.",
+          "Sube hasta que tu cuerpo forme una linea recta desde los hombros hasta las rodillas.",
+          "Manten la posicion arriba, sosteniendo la contraccion del suelo pelvico.",
+          "Baja lentamente con control.",
+          "Descansa brevemente entre repeticiones."
+        ],
+        "tips": [
+          "Concentrate en empujar a traves de los talones, no de los dedos de los pies.",
+          "Evita subir demasiado las caderas. Manten la columna en posicion neutra.",
+          "Exhala al subir, inhala al bajar."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["gluteo mayor", "suelo pelvico", "isquiotibiales", "transverso del abdomen"],
+      "purpose": "El puente de gluteos activa el suelo pelvico a traves de la co-contraccion con los musculos gluteos. Fortalece la cadena posterior y promueve la estabilidad pelvica.",
+      "source": "International Children's Continence Society — Exercise Recommendations"
+    }
+  },
+  "childs-pose": {
+    "name": "Postura del nino",
+    "description": "Postura de relajacion para elongar el suelo pelvico y calmar el cuerpo",
+    "instructions": {
+      "kids": {
+        "overview": "La postura del nino es una posicion super comoda para descansar. Te enrollas como una bolita y solo respiras. Ayuda a que todos tus musculos, incluyendo tu suelo pelvico, se relajen y se sientan mejor.",
+        "steps": [
+          "Comienza en cuatro patas, con las manos y las rodillas en el suelo.",
+          "Empuja tu colita hacia atras, hacia tus talones.",
+          "Estira los brazos hacia adelante sobre el suelo.",
+          "Deja que tu frente descanse en el suelo (o en una almohada!).",
+          "Haz respiraciones lentas y profundas con la pancita.",
+          "Siente como tu pancita presiona contra tus muslos al respirar.",
+          "Quedate aqui y relajate. Lo estas haciendo genial!"
+        ],
+        "tips": [
+          "Si tu colita no llega a los talones, esta perfecto! Solo ve tan lejos como te sientas comodo/a.",
+          "Pon una almohada debajo de tu frente si el suelo se siente muy lejos.",
+          "Esta es una postura de descanso. No hay manera incorrecta de hacerla!"
+        ],
+        "parentNotes": "La postura del nino se utiliza tanto para calentar como para enfriar. Promueve la respiracion diafragmatica y la relajacion del suelo pelvico a traves de la posicion. Si a su hijo/a le resulta incomoda, una almohada debajo de la frente y/o entre las pantorrillas y los muslos puede ayudar."
+      },
+      "teens": {
+        "overview": "La postura del nino promueve la relajacion de todo el cuerpo y es particularmente efectiva para elongar los musculos del suelo pelvico. Combinada con la respiracion diafragmatica, activa tu sistema nervioso parasimpatico.",
+        "steps": [
+          "Comienza en posicion de cuatro puntos (manos y rodillas).",
+          "Lleva tus caderas hacia atras, hacia los talones.",
+          "Extiende los brazos hacia adelante, dejandolos descansar sobre el suelo.",
+          "Apoya la frente en el suelo o en una toalla doblada.",
+          "Respira profundamente. Deberias sentir tu abdomen expandirse contra tus muslos con cada inhalacion.",
+          "Con cada exhalacion, deja que tu cuerpo se hunda mas en la posicion.",
+          "Manten la postura durante toda la duracion indicada, enfocandote en relajar el suelo pelvico."
+        ],
+        "tips": [
+          "Concentrate en respirar hacia tu espalda y suelo pelvico. Puedes sentir un estiramiento suave.",
+          "Si tus caderas no llegan a los talones, coloca una almohada entre las pantorrillas y los muslos.",
+          "Es un excelente ejercicio para manejar el estres y la tension."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["suelo pelvico (estiramiento/relajacion)", "paraespinales lumbares", "diafragma"],
+      "purpose": "La postura del nino coloca el suelo pelvico en un estado de elongacion mientras promueve la respiracion diafragmatica. Esta combinacion facilita la relajacion del suelo pelvico y la activacion del sistema nervioso parasimpatico.",
+      "source": "American Physical Therapy Association — Yoga in Pediatric Rehabilitation"
+    }
+  },
+  "dead-bugs": {
+    "name": "Bicho muerto",
+    "description": "Ejercicio de estabilidad del core realizado acostado boca arriba",
+    "instructions": {
+      "kids": {
+        "overview": "Los bichos muertos son un ejercicio muy divertido en el que te acuestas boca arriba y mueves los brazos y piernas como un bicho patas arriba! Hace que los musculos de tu pancita se pongan super fuertes.",
+        "steps": [
+          "Acuestate boca arriba con los brazos estirados hacia el techo.",
+          "Sube las rodillas para que queden justo encima de tus caderas, con las piernas como una mesita.",
+          "Baja lentamente el brazo DERECHO detras de tu cabeza y la pierna IZQUIERDA hacia el suelo al mismo tiempo.",
+          "No dejes que tu espalda se despegue del suelo. Mantenla bien pegada!",
+          "Regresa el brazo y la pierna a la posicion inicial.",
+          "Ahora haz el otro lado: brazo IZQUIERDO y pierna DERECHA.",
+          "Sigue alternando lados. Lo estas haciendo genial!"
+        ],
+        "tips": [
+          "Imagina que eres un bicho que se volteo patas arriba. Muevete despacito!",
+          "Si es muy dificil, mueve solo un brazo o solo una pierna a la vez.",
+          "Sigue respirando normalmente mientras te mueves."
+        ],
+        "parentNotes": "Asegurese de que su hijo/a mantenga la espalda baja pegada al suelo en todo momento. Si arquea la espalda, indiquele que use rangos de movimiento mas pequenos. Este ejercicio desarrolla la estabilidad del core necesaria para el control del suelo pelvico."
+      },
+      "teens": {
+        "overview": "El bicho muerto desarrolla la estabilidad del core entrenando los musculos abdominales profundos para trabajar mientras los brazos y piernas se mueven. Este control del core esta directamente conectado con la funcion del suelo pelvico.",
+        "steps": [
+          "Acuestate boca arriba con los brazos extendidos hacia el techo.",
+          "Eleva las rodillas a posicion de mesa (rodillas sobre caderas, tibias paralelas al suelo).",
+          "Activa tu core presionando firmemente la espalda baja contra el suelo.",
+          "Extiende lentamente el brazo derecho por encima de la cabeza y la pierna izquierda hacia el suelo simultaneamente.",
+          "Haz una pausa breve, luego regresa a la posicion inicial.",
+          "Repite con el brazo y la pierna opuestos.",
+          "Continua alternando durante el numero indicado de repeticiones."
+        ],
+        "tips": [
+          "La clave es mantener la espalda baja plana. Si se arquea, reduce el rango de movimiento.",
+          "Muevete lentamente y con control. La velocidad no ayuda aqui.",
+          "Exhala al extender, inhala al regresar."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["transverso del abdomen", "recto abdominal", "suelo pelvico"],
+      "purpose": "El bicho muerto entrena la estabilidad profunda del core y la coordinacion. El transverso del abdomen y el suelo pelvico se contraen simultaneamente durante este ejercicio, desarrollando la fuerza funcional necesaria para la continencia.",
+      "source": "Cincinnati Children's Hospital — Pediatric PT Guidelines"
+    }
+  },
+  "happy-baby": {
+    "name": "Postura del bebe feliz",
+    "description": "Apertura de caderas y estiramiento del suelo pelvico para relajacion",
+    "instructions": {
+      "kids": {
+        "overview": "La postura del bebe feliz es como ser un bebe contento acostado boca arriba agarrandose los pies! Estira tus caderas y ayuda a que los musculos de tu suelo pelvico se relajen.",
+        "steps": [
+          "Acuestate boca arriba.",
+          "Lleva las rodillas hacia tu pecho.",
+          "Agarra la parte de afuera de tus pies (o tus tobillos si no llegas!).",
+          "Jala suavemente las rodillas hacia abajo, a los lados de tu cuerpo.",
+          "Mecete suavemente de un lado al otro. Como un bebe feliz!",
+          "Sigue respirando despacio y deja que tu cuerpo se relaje.",
+          "Manten el estiramiento y disfruta!"
+        ],
+        "tips": [
+          "No jales demasiado fuerte. Debe sentirse como un estiramiento agradable, no dolor.",
+          "Si no llegas a tus pies, agarra tus tobillos o detras de las rodillas.",
+          "Mecete suavemente de lado a lado. Se siente muy bien!"
+        ],
+        "parentNotes": "Esta postura abre suavemente las caderas y estira los musculos del suelo pelvico. Es un excelente ejercicio de enfriamiento. Si su hijo/a no puede alcanzar sus pies, puede agarrar los tobillos o la parte trasera de los muslos. El balanceo suave ayuda a liberar tension en la espalda baja y las caderas."
+      },
+      "teens": {
+        "overview": "La postura del bebe feliz es un estiramiento suave de apertura de caderas que ayuda a elongar y relajar los musculos del suelo pelvico. La relajacion es tan importante como el fortalecimiento para la salud del suelo pelvico.",
+        "steps": [
+          "Acuestate boca arriba.",
+          "Lleva las rodillas hacia tu pecho.",
+          "Alcanza los bordes exteriores de tus pies (o tobillos/espinillas si es necesario).",
+          "Guia suavemente las rodillas hacia abajo y hacia los lados, en direccion a tus axilas.",
+          "Manten la espalda baja apoyada en el suelo lo mas posible.",
+          "Manten la posicion, respirando profundamente hacia tu suelo pelvico.",
+          "Opcional: balanceate suavemente de lado a lado para mayor relajacion."
+        ],
+        "tips": [
+          "Deberias sentir un estiramiento comodo en la parte interna de los muslos y las caderas, nunca dolor.",
+          "Usa la respiracion diafragmatica profunda para intensificar el estiramiento del suelo pelvico.",
+          "Es una postura excelente para hacer antes de dormir para relajacion general."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["suelo pelvico (estiramiento)", "aductores de cadera", "rotadores externos de cadera"],
+      "purpose": "La postura del bebe feliz proporciona un estiramiento suave a los musculos del suelo pelvico y los aductores de cadera. La relajacion y elongacion del suelo pelvico es esencial tanto para la continencia como para la funcion intestinal: un suelo pelvico demasiado tenso puede ser tan problematico como uno debil.",
+      "source": "Boston Children's Hospital — Pelvic Floor PT Guidelines"
+    }
+  },
+  "ilu-massage": {
+    "name": "Masaje ILU",
+    "description": "Patron de masaje abdominal 'I Love U' para ayudar con las evacuaciones intestinales",
+    "instructions": {
+      "kids": {
+        "overview": "El masaje ILU es como escribir 'I Love U' en tu pancita! Ayuda a que tu barriguita se sienta mejor y hace que ir al bano sea mas facil.",
+        "steps": [
+          "Acuestate boca arriba con las rodillas dobladas.",
+          "Con presion suave usando las puntas de los dedos, desliza HACIA ABAJO por el lado izquierdo de tu pancita. Esa es la letra 'I'!",
+          "Luego, desliza de DERECHA a IZQUIERDA debajo de tus costillas y luego HACIA ABAJO por el lado izquierdo. Esa es la letra 'L'!",
+          "Finalmente, desliza HACIA ARRIBA por el lado derecho, luego de DERECHA a IZQUIERDA debajo de las costillas, y HACIA ABAJO por el lado izquierdo. Eso forma una 'U'!",
+          "Repite todo el patron I-L-U lentamente.",
+          "Intenta seguir respirando despacio mientras lo haces."
+        ],
+        "tips": [
+          "Usa presion suave. No debe doler!",
+          "Puedes usar un poquito de crema para que tus manos se deslicen mejor.",
+          "Intenta hacer esto unos 30 minutos antes de cuando quieras ir al bano."
+        ],
+        "parentNotes": "Guie a su hijo/a a traves del patron ILU. Los movimientos siguen el trayecto del intestino grueso. Use presion suave pero firme, aproximadamente el peso de una mano descansando naturalmente. Es mejor hacerlo 20-30 minutos antes de un horario planificado para ir al bano."
+      },
+      "teens": {
+        "overview": "El masaje ILU sigue el trayecto de tu intestino grueso para promover la motilidad y aliviar el estrenimiento. Las letras I, L y U trazan el colon descendente, transverso y ascendente.",
+        "steps": [
+          "Acuestate boca arriba con las rodillas flexionadas y el abdomen relajado.",
+          "Usando 2-3 dedos con presion moderada, desliza hacia abajo por el lado izquierdo del abdomen (la 'I' — colon descendente).",
+          "Luego, desliza de derecha a izquierda justo debajo de las costillas y despues hacia abajo por el lado izquierdo (la 'L' — colon transverso + descendente).",
+          "Finalmente, desliza hacia arriba por el lado derecho, de derecha a izquierda debajo de las costillas, y hacia abajo por el lado izquierdo (la 'U' — colon ascendente + transverso + descendente).",
+          "Repite el patron completo I-L-U durante el numero indicado de repeticiones.",
+          "Mantien una respiracion lenta y profunda durante todo el ejercicio."
+        ],
+        "tips": [
+          "Es mejor hacerlo 20-30 minutos antes de un intento planificado de evacuacion.",
+          "Usa presion firme pero comoda. No deberias sentir dolor.",
+          "Una pequena cantidad de crema puede reducir la friccion."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["pared abdominal", "colon (indirecto)"],
+      "purpose": "El masaje abdominal externo siguiendo el trayecto del intestino grueso promueve el peristaltismo y puede ayudar a aliviar el estrenimiento funcional en pacientes pediatricos.",
+      "contraindications": ["dolor o sensibilidad abdominal", "cirugia abdominal reciente"],
+      "source": "NIDDK — Bowel Management for Children"
+    }
+  },
+  "kegels-long-holds": {
+    "name": "Kegels (Mantener)",
+    "description": "Contracciones sostenidas del suelo pelvico para desarrollar resistencia y fuerza",
+    "instructions": {
+      "kids": {
+        "overview": "Los kegels de mantener son como darle un abrazo largo y fuerte a los musculos de tu suelo pelvico! Aprietas y aguantas todo lo que puedas. Hace que esos musculos se pongan muy fuertes!",
+        "steps": [
+          "Sientate o acuestate en una posicion comoda.",
+          "Piensa en los musculos que usarias para dejar de hacer pipi.",
+          "Aprieta esos musculos y MANTEN. No los sueltes!",
+          "Sigue aguantando mientras cuentas junto con el juego.",
+          "Cuando el juego diga 'suelta', deja ir y relajate completamente.",
+          "Descansa y respira un poco.",
+          "Luego aprieta y manten otra vez!"
+        ],
+        "tips": [
+          "Es dificil mantener por mucho tiempo al principio. Eso es totalmente normal!",
+          "No aprietes tu pancita ni tus piernas. Solo los musculos de abajo.",
+          "Intenta respirar mientras mantienes. Es complicado pero lo vas a lograr!"
+        ],
+        "parentNotes": "Las contracciones sostenidas entrenan las fibras de resistencia de contraccion lenta. Los ninos pueden solo ser capaces de mantener por 2-3 segundos al principio, lo cual es normal. Aumente gradualmente el tiempo de mantenimiento a medida que se desarrolla la fuerza. Si pierden la contraccion antes de tiempo, animalos a soltar y comenzar de nuevo en la siguiente repeticion."
+      },
+      "teens": {
+        "overview": "Los kegels de mantenimiento trabajan las fibras musculares de contraccion lenta de tu suelo pelvico, desarrollando la resistencia necesaria para mantener la continencia durante todo el dia.",
+        "steps": [
+          "Sientate o acuestate en una posicion comoda.",
+          "Identifica los musculos de tu suelo pelvico.",
+          "Contrae (aprieta) y manten a un nivel de esfuerzo constante (alrededor del 60-70% de tu maximo).",
+          "Mantien la contraccion durante el tiempo indicado en la pantalla.",
+          "Suelta completamente y descansa durante el tiempo indicado.",
+          "Repite durante toda la serie."
+        ],
+        "tips": [
+          "No contraigas al maximo esfuerzo. Un esfuerzo moderado y sostenible es mas efectivo.",
+          "Si sientes que la contraccion se debilita antes de tiempo, suelta y reinicia en la siguiente repeticion.",
+          "Sigue respirando normalmente. Contener la respiracion en realidad trabaja en contra del ejercicio.",
+          "La calidad de la contraccion importa mas que la duracion."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["suelo pelvico (fibras de contraccion lenta)", "elevador del ano"],
+      "purpose": "Los kegels de mantenimiento trabajan las fibras musculares de contraccion lenta (Tipo I) responsables del soporte tonico del suelo pelvico y la continencia sostenida. Desarrollar resistencia en estas fibras es esencial para el control vesical diurno y nocturno.",
+      "source": "AAP — Guidelines on Pediatric Urinary Incontinence Management"
+    }
+  },
+  "kegels-quick-flicks": {
+    "name": "Kegels (Rapidos)",
+    "description": "Ciclos rapidos de contraccion y relajacion para desarrollar velocidad y reactividad del suelo pelvico",
+    "instructions": {
+      "kids": {
+        "overview": "Los kegels rapidos son como hacer apretoncitos muy rapidos! Es como si los musculos de tu suelo pelvico estuvieran jugando a atrapar: aprieta y suelta, aprieta y suelta!",
+        "steps": [
+          "Sientate o acuestate en una posicion comoda.",
+          "Piensa en los musculos que usas para dejar de hacer pipi (pero no lo intentes mientras estas haciendo pipi de verdad!).",
+          "Aprieta esos musculos lo mas rapido que puedas. Rapido!",
+          "Suelta enseguida.",
+          "Aprieta otra vez. Rapido!",
+          "Sigue haciendo apretones rapidos con el juego. Intenta seguir el ritmo!",
+          "Descansa cuando te lo indique."
+        ],
+        "tips": [
+          "No aguantes la respiracion. Sigue respirando normal!",
+          "No aprietes tu pancita ni tus piernas. Solo los musculos de abajo.",
+          "Esta bien si se siente raro al principio. Con la practica te ira mejor!"
+        ],
+        "parentNotes": "Los kegels rapidos entrenan las fibras de contraccion rapida del suelo pelvico, que son responsables de las contracciones reflejas (como al toser o estornudar). Es posible que el nino/a no sienta una contraccion fuerte al principio, lo cual es normal. Animalos a enfocarse en el ritmo de 'apretar y soltar' en lugar de la intensidad."
+      },
+      "teens": {
+        "overview": "Los kegels rapidos entrenan las fibras musculares de contraccion rapida de tu suelo pelvico. Estos son los musculos que reaccionan rapidamente para prevenir escapes durante movimientos repentinos como toser, reir o correr.",
+        "steps": [
+          "Sientate o acuestate en una posicion comoda.",
+          "Identifica los musculos de tu suelo pelvico: los que usarias para detener el flujo de orina.",
+          "Contrae (aprieta) rapida y firmemente.",
+          "Suelta inmediatamente.",
+          "Repite en un ritmo rapido, siguiendo las indicaciones en pantalla.",
+          "Descansa entre series segun se indique."
+        ],
+        "tips": [
+          "Concentrate en la velocidad, no en la fuerza maxima de contraccion.",
+          "Mantien tus abdominales, gluteos y muslos relajados. Aisla el suelo pelvico.",
+          "Respira normalmente durante todo el ejercicio. No contengas la respiracion.",
+          "Si no puedes sentir la contraccion, intenta acostarte, lo cual facilita el aislamiento."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["suelo pelvico (fibras de contraccion rapida)", "esfinter uretral"],
+      "purpose": "Los kegels rapidos trabajan las fibras musculares de contraccion rapida (Tipo II) del suelo pelvico, responsables de las contracciones reflejas que previenen la incontinencia urinaria de esfuerzo.",
+      "source": "International Children's Continence Society — Standardization Report"
+    }
+  },
+  "pelvic-tilts": {
+    "name": "Inclinaciones pelvicas",
+    "description": "Ejercicio suave de inclinacion pelvica para desarrollar conciencia y control",
+    "instructions": {
+      "kids": {
+        "overview": "Las inclinaciones pelvicas te ayudan a sentir y controlar los musculos de la parte baja de tu pancita. Es como mecer tus caderas suavemente de adelante hacia atras!",
+        "steps": [
+          "Acuestate boca arriba con las rodillas dobladas y los pies planos en el suelo.",
+          "Pon las manos en los huesos de tus caderas para sentir el movimiento.",
+          "Inclina suavemente las caderas para que la parte baja de tu espalda se aplaste contra el suelo (como si estuvieras aplastando una uva debajo de tu espalda!).",
+          "Manten un momento.",
+          "Ahora inclina suavemente hacia el otro lado, para que haya un pequeno arco debajo de tu espalda baja.",
+          "Mece de un lado al otro entre las dos posiciones. Suave y lento!",
+          "Intenta hacerlo al ritmo de tu respiracion."
+        ],
+        "tips": [
+          "El movimiento debe ser pequeno y suave. Nada de movimientos grandes!",
+          "Imagina que tienes un tazon de agua en tu pancita y no quieres que se derrame.",
+          "Intenta respirar adentro al arquear, y afuera al aplanar."
+        ],
+        "parentNotes": "Ayude a su hijo/a a sentir la diferencia entre las dos posiciones colocando su mano debajo de su espalda baja. El movimiento es sutil: deberian sentir su espalda presionar contra su mano y luego soltarla. Esto desarrolla la conciencia propioceptiva de la region pelvica."
+      },
+      "teens": {
+        "overview": "Las inclinaciones pelvicas desarrollan la conciencia propioceptiva de la posicion de tu pelvis y te ensenan a controlar los musculos que soportan tu suelo pelvico.",
+        "steps": [
+          "Acuestate boca arriba con las rodillas flexionadas y los pies planos en el suelo.",
+          "Coloca las manos sobre los huesos de las caderas para sentir el movimiento.",
+          "Inclinacion posterior: aplana suavemente la espalda baja contra el suelo inclinando la pelvis hacia arriba.",
+          "Manten brevemente, sintiendo la activacion en los abdominales inferiores.",
+          "Inclinacion anterior: arquea suavemente la espalda baja separandola del suelo.",
+          "Alterna entre las dos posiciones en un ritmo lento y controlado.",
+          "Coordina con tu respiracion: exhala en la inclinacion posterior, inhala en la inclinacion anterior."
+        ],
+        "tips": [
+          "Mantien el movimiento pequeno y controlado. Se trata de conciencia, no de rango de movimiento.",
+          "Concentrate en sentir que musculos se activan en cada posicion.",
+          "Este ejercicio te ayuda a encontrar tu 'pelvis neutra', la posicion equilibrada entre los dos extremos."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["transverso del abdomen", "multifido lumbar", "suelo pelvico"],
+      "purpose": "Las inclinaciones pelvicas desarrollan la conciencia propioceptiva de la posicion pelvica y entrenan la coordinacion entre los musculos profundos del core y el suelo pelvico.",
+      "source": "American Physical Therapy Association — Pediatric Section"
+    }
+  },
+  "squatty-potty": {
+    "name": "Posicion en el bano",
+    "description": "Aprende la mejor posicion sentada para ir al bano mas facilmente",
+    "instructions": {
+      "kids": {
+        "overview": "Sabias que hay una forma especial de sentarse en el inodoro que hace que sea mas facil ir al bano? Es como ser una ranita en una hoja de nenufar!",
+        "steps": [
+          "Sientate en el inodoro con los pies sobre un banquito o escalon (para que tus rodillas queden mas arriba que tus caderas).",
+          "Inclinate un poquito hacia adelante, apoyando los codos en tus rodillas.",
+          "Deja que tu pancita se relaje. No la metas hacia adentro!",
+          "Haz unas cuantas respiraciones lentas con la pancita.",
+          "Cuando estes listo/a, empuja suavemente como si estuvieras inflando un globo (sin hacer mucha fuerza!).",
+          "Mantente relajado/a y tomate tu tiempo. Sin prisas!"
+        ],
+        "tips": [
+          "Un banquito debajo de los pies hace una gran diferencia!",
+          "No hagas demasiada fuerza ni empujes muy fuerte. Suave es mejor.",
+          "Intenta ir al bano a la misma hora todos los dias, como despues del desayuno."
+        ],
+        "parentNotes": "Un banquito de 15-20 cm debajo de los pies crea el angulo optimo para las evacuaciones intestinales. El angulo anorrectal se endereza en esta posicion, reduciendo la necesidad de pujar. Fomente un horario regular para ir al bano, idealmente 20-30 minutos despues de las comidas para aprovechar el reflejo gastrocolico."
+      },
+      "teens": {
+        "overview": "La posicion correcta en el inodoro utiliza la gravedad y la anatomia para facilitar las evacuaciones intestinales. Elevar los pies cambia el angulo del recto, reduciendo la necesidad de hacer esfuerzo.",
+        "steps": [
+          "Sientate en el inodoro y coloca los pies sobre un banquito (de 15-20 cm de alto).",
+          "Tus rodillas deben quedar ligeramente mas arriba que tus caderas.",
+          "Inclinate hacia adelante y apoya los antebrazos sobre tus muslos.",
+          "Relaja el abdomen completamente. No lo tenses ni lo metas.",
+          "Haz varias respiraciones diafragmaticas lentas para relajar tu suelo pelvico.",
+          "Cuando estes listo/a, usa presion abdominal suave (como soplar velas) en lugar de hacer fuerza."
+        ],
+        "tips": [
+          "La posicion con los pies elevados endereza el angulo anorrectal, facilitando la evacuacion.",
+          "Intenta establecer una rutina consistente para ir al bano, idealmente despues de las comidas.",
+          "Una hidratacion adecuada y el consumo de fibra complementan la efectividad de este ejercicio."
+        ]
+      }
+    },
+    "clinical": {
+      "targetMuscles": ["puborrectal", "suelo pelvico"],
+      "purpose": "Elevar los pies durante la defecacion endereza el angulo anorrectal de aproximadamente 100 grados a 126 grados, reduciendo la necesidad de pujar y promoviendo una evacuacion mas completa.",
+      "source": "NIDDK — Bowel Management; Journal of Clinical Gastroenterology"
+    }
+  }
+}

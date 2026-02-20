@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { BADGES } from '@/config/badges';
 import Container from '@/components/ui/Container';
 import StarfishMascot from '@/components/ui/StarfishMascot';
@@ -26,6 +27,7 @@ export default function ProgressPage() {
   const completedSessions = useAppStore((s) => s.completedSessions);
   const earnedBadges = useAppStore((s) => s.earnedBadges);
   const currentPhase = useAppStore((s) => s.currentPhase);
+  const { t, locale } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const phaseProgress =
@@ -43,7 +45,7 @@ export default function ProgressPage() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        {isKids ? 'My Progress' : 'Progress'}
+        {t(`progress.title_${ageMode}`)}
       </motion.h1>
 
       {/* Stats grid */}
@@ -54,28 +56,28 @@ export default function ProgressPage() {
         transition={{ delay: 0.1 }}
       >
         <StatCard
-          label={isKids ? 'Day Streak' : 'Current Streak'}
+          label={t(`progress.stat_streak_${ageMode}`)}
           value={currentStreak}
-          suffix={isKids ? '🔥' : 'days'}
+          suffix={t(`progress.stat_suffix_${ageMode}_streak`)}
           highlight
           isKids={isKids}
         />
         <StatCard
-          label={isKids ? 'Best Streak' : 'Longest Streak'}
+          label={t(`progress.stat_best_streak_${ageMode}`)}
           value={longestStreak}
-          suffix={isKids ? '⭐' : 'days'}
+          suffix={t(`progress.stat_suffix_${ageMode}_best`)}
           isKids={isKids}
         />
         <StatCard
-          label={isKids ? 'Sessions' : 'Total Sessions'}
+          label={t(`progress.stat_sessions_${ageMode}`)}
           value={completedSessions.length}
-          suffix={isKids ? '💪' : ''}
+          suffix={isKids ? t('progress.stat_suffix_kids_sessions') : ''}
           isKids={isKids}
         />
         <StatCard
-          label={isKids ? 'Badges' : 'Badges Earned'}
+          label={t(`progress.stat_badges_${ageMode}`)}
           value={earnedBadges.length}
-          suffix={isKids ? '🏆' : `/ ${BADGES.length}`}
+          suffix={isKids ? t('progress.stat_suffix_kids_badges') : `/ ${BADGES.length}`}
           isKids={isKids}
         />
       </motion.div>
@@ -103,17 +105,17 @@ export default function ProgressPage() {
               className={`font-bold text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}
               style={{ fontFamily: 'var(--font-heading)' }}
             >
-              {isKids ? 'Your Journey' : 'Program Progress'}
+              {t(`progress.journey_heading_${ageMode}`)}
             </h2>
             <p className="text-[var(--color-text-secondary)] mt-1 capitalize">
-              Phase: {currentPhase}
+              {t('progress.phase_label')} {currentPhase}
             </p>
             <p className="text-xs text-[var(--color-text-muted)] mt-1">
               {currentPhase === 'foundation'
-                ? 'Building awareness and learning exercises'
+                ? t('progress.foundation_desc')
                 : currentPhase === 'building'
-                ? 'Increasing intensity and variety'
-                : 'Maintaining your gains'}
+                ? t('progress.building_desc')
+                : t('progress.maintenance_desc')}
             </p>
           </div>
         </div>
@@ -130,7 +132,7 @@ export default function ProgressPage() {
           className={`font-bold mb-4 text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'My Badges' : 'Badges'}
+          {t(`progress.badges_heading_${ageMode}`)}
         </h2>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -157,7 +159,7 @@ export default function ProgressPage() {
                 </p>
                 {!isEarned && (
                   <span className="inline-block mt-2 text-xs text-[var(--color-text-muted)]">
-                    🔒 Locked
+                    {t('progress.badges_locked')}
                   </span>
                 )}
               </motion.div>
@@ -176,16 +178,14 @@ export default function ProgressPage() {
           className={`font-bold mb-4 text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'Recent Activity' : 'Session History'}
+          {t(`progress.activity_heading_${ageMode}`)}
         </h2>
 
         {completedSessions.length === 0 ? (
           <div className="p-8 rounded-[var(--radius-lg)] bg-[var(--color-surface)] text-center">
             {isKids && <StarfishMascot size={80} expression="encouraging" />}
             <p className="text-[var(--color-text-secondary)] mt-3">
-              {isKids
-                ? 'Complete your first session to start tracking!'
-                : 'No sessions completed yet. Start your first one today!'}
+              {t(`progress.activity_empty_${ageMode}`)}
             </p>
           </div>
         ) : (
@@ -202,7 +202,7 @@ export default function ProgressPage() {
                   >
                     <span className="text-[var(--color-success)]">✓</span>
                     <span className="text-sm text-[var(--color-text)]">
-                      {d.toLocaleDateString('en-US', {
+                      {d.toLocaleDateString(locale, {
                         weekday: 'long',
                         month: 'long',
                         day: 'numeric',
@@ -226,7 +226,7 @@ export default function ProgressPage() {
           className={`font-bold mb-4 text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'My Calendar' : 'Calendar'}
+          {t(`progress.calendar_heading_${ageMode}`)}
         </h2>
 
         <div className="p-4 rounded-[var(--radius-lg)] bg-[var(--color-surface-elevated)] border border-[var(--color-border)]">

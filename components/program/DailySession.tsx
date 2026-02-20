@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { generateDailySession, getDayNumber } from '@/lib/session';
 import { Exercise, AgeMode } from '@/lib/types';
 import Card from '@/components/ui/Card';
@@ -21,6 +22,7 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
   const currentPhase = useAppStore((s) => s.currentPhase);
   const programStartDate = useAppStore((s) => s.programStartDate);
   const completedSessions = useAppStore((s) => s.completedSessions);
+  const { t, language } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const dayNumber = getDayNumber(programStartDate);
@@ -29,8 +31,8 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
 
   const session = useMemo(() => {
     if (selectedConditions.length === 0) return null;
-    return generateDailySession(dayNumber, selectedConditions, currentPhase);
-  }, [dayNumber, selectedConditions, currentPhase]);
+    return generateDailySession(dayNumber, selectedConditions, currentPhase, language);
+  }, [dayNumber, selectedConditions, currentPhase, language]);
 
   if (!session) return null;
 
@@ -49,16 +51,16 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
             className={`font-bold text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            {isKids ? "Today's Exercises" : "Today's Session"}
+            {t(`daily_session.title_${ageMode}`)}
           </h2>
           <p className="text-sm text-[var(--color-text-muted)]">
-            Day {dayNumber} · {session.estimatedMinutes} min · {allExercises.length} exercises
+            {t('daily_session.day_info', { day: dayNumber, minutes: session.estimatedMinutes, count: allExercises.length })}
           </p>
         </div>
 
         {isCompletedToday && (
           <span className="px-3 py-1 rounded-full bg-[var(--color-success)]/10 text-[var(--color-success)] text-sm font-medium">
-            ✓ Done today
+            {t('daily_session.completed_badge')}
           </span>
         )}
       </div>
@@ -67,7 +69,7 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
       <div className="space-y-6">
         {/* Warmup */}
         <ExerciseSection
-          title={isKids ? '🌅 Warm Up' : 'Warm Up'}
+          title={t(`daily_session.warmup_${ageMode}`)}
           exercises={session.warmup}
           ageMode={ageMode}
           onExerciseClick={(ex) => router.push(`/program/${ex.slug}`)}
@@ -75,7 +77,7 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
 
         {/* Core */}
         <ExerciseSection
-          title={isKids ? '💪 Main Exercises' : 'Core Exercises'}
+          title={t(`daily_session.main_${ageMode}`)}
           exercises={session.core}
           ageMode={ageMode}
           onExerciseClick={(ex) => router.push(`/program/${ex.slug}`)}
@@ -83,7 +85,7 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
 
         {/* Cooldown */}
         <ExerciseSection
-          title={isKids ? '🌙 Cool Down' : 'Cool Down'}
+          title={t(`daily_session.cooldown_${ageMode}`)}
           exercises={session.cooldown}
           ageMode={ageMode}
           onExerciseClick={(ex) => router.push(`/program/${ex.slug}`)}
@@ -99,10 +101,10 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
               className={`font-semibold text-[var(--color-text)] mt-2 ${isKids ? 'text-lg' : 'text-base'}`}
               style={{ fontFamily: 'var(--font-heading)' }}
             >
-              {isKids ? 'Great job today! 🎉' : 'Session complete for today'}
+              {t(`daily_session.completed_message_${ageMode}`)}
             </p>
             <p className="text-sm text-[var(--color-text-secondary)] mt-1">
-              {isKids ? 'Come back tomorrow for more exercises!' : 'See you tomorrow.'}
+              {t(`daily_session.come_back_${ageMode}`)}
             </p>
           </div>
         ) : (
@@ -114,7 +116,7 @@ export default function DailySession({ onStartSession }: DailySessionProps) {
               router.push('/session');
             }}
           >
-            {isKids ? "Let's Start! 🌟" : 'Start Session'}
+            {t(`daily_session.start_${ageMode}`)}
           </Button>
         )}
       </div>

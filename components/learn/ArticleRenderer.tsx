@@ -3,6 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
+import { dirArrow } from '@/lib/i18n';
 import Container from '@/components/ui/Container';
 import StarfishMascot from '@/components/ui/StarfishMascot';
 import type { ArticleMeta } from '@/lib/articles';
@@ -14,6 +16,7 @@ interface ArticleRendererProps {
 export default function ArticleRenderer({ article }: ArticleRendererProps) {
   const router = useRouter();
   const ageMode = useAppStore((s) => s.ageMode);
+  const { t, language } = useTranslation();
   const isKids = ageMode === 'kids';
   const Content = article.component;
 
@@ -22,9 +25,9 @@ export default function ArticleRenderer({ article }: ArticleRendererProps) {
       <button
         onClick={() => router.push('/learn')}
         className="mb-4 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors touch-target"
-        aria-label="Back to Learn"
+        aria-label={t('article_renderer.back_to_learn')}
       >
-        ← Back to Learn
+        {dirArrow('back', language)} {t('article_renderer.back_to_learn')}
       </button>
 
       <motion.article
@@ -43,7 +46,7 @@ export default function ArticleRenderer({ article }: ArticleRendererProps) {
               {article.icon}
             </span>
             <span className="text-xs text-[var(--color-text-muted)]">
-              {article.readTime} read
+              {article.readTime} {t('learn.read_time_suffix')}
             </span>
           </div>
           <h1
@@ -73,7 +76,7 @@ export default function ArticleRenderer({ article }: ArticleRendererProps) {
             className="mt-2 text-base font-bold text-[var(--color-text)]"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            Great job learning about your body!
+            {t('article_renderer.great_learning_kids')}
           </p>
         </motion.div>
       )}
@@ -82,8 +85,8 @@ export default function ArticleRenderer({ article }: ArticleRendererProps) {
       <div className="p-4 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] mb-6">
         <p className="text-xs text-[var(--color-text-muted)]">
           {isKids
-            ? 'Remember: always talk to your doctor if you have questions about your health!'
-            : 'This content is for educational purposes only and does not replace medical advice. Consult a healthcare provider for personalized guidance.'}
+            ? t('article_renderer.medical_note_kids')
+            : t('article_renderer.medical_note_teens')}
         </p>
       </div>
     </Container>

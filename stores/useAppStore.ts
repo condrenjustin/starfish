@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { AppState, AgeMode, Condition, Phase } from '@/lib/types';
+import { AppState, AgeMode, Condition, Language, Phase } from '@/lib/types';
 import { calculateStreak } from '@/lib/gamification';
 import { PHASE_ORDER } from '@/config/phases';
 
@@ -11,6 +11,7 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       // User preferences
       ageMode: null,
+      language: 'en' as Language,
       selectedConditions: [],
       currentPhase: 'foundation' as Phase,
       programStartDate: null,
@@ -30,6 +31,10 @@ export const useAppStore = create<AppState>()(
         if (typeof document !== 'undefined') {
           document.documentElement.setAttribute('data-theme', mode);
         }
+      },
+
+      setLanguage: (lang: Language) => {
+        set({ language: lang });
       },
 
       selectConditions: (conditions: Condition[]) => {
@@ -96,8 +101,14 @@ export const useAppStore = create<AppState>()(
     {
       name: 'starfish-app-storage',
       // Only persist these fields
+      merge: (persisted, current) => ({
+        ...(current as AppState),
+        ...(persisted as Partial<AppState>),
+        language: (persisted as Partial<AppState>)?.language ?? 'en',
+      }),
       partialize: (state) => ({
         ageMode: state.ageMode,
+        language: state.language,
         selectedConditions: state.selectedConditions,
         currentPhase: state.currentPhase,
         programStartDate: state.programStartDate,

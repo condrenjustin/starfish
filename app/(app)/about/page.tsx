@@ -2,49 +2,51 @@
 
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import Container from '@/components/ui/Container';
 import StarfishMascot from '@/components/ui/StarfishMascot';
 
-const clinicalSources = [
-  {
-    name: 'American Academy of Pediatrics (AAP)',
-    description: 'Clinical guidelines on pediatric incontinence, enuresis, and constipation management.',
-    url: 'https://www.aap.org',
-  },
-  {
-    name: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',
-    description: 'Research on bladder and bowel conditions in children, including treatment approaches.',
-    url: 'https://www.niddk.nih.gov',
-  },
-  {
-    name: 'International Children\'s Continence Society (ICCS)',
-    description: 'Evidence-based standards for pediatric continence care and terminology.',
-    url: 'https://i-c-c-s.org',
-  },
-  {
-    name: 'Journal of Pediatric Urology',
-    description: 'Peer-reviewed research on pelvic floor rehabilitation in children and adolescents.',
-  },
-  {
-    name: 'Cochrane Reviews — Pelvic Floor Muscle Training',
-    description: 'Systematic reviews of evidence for pelvic floor exercise effectiveness.',
-  },
-];
-
-const doctorSigns = [
-  'Symptoms persist after 8 or more weeks of consistent exercise',
-  'Your child experiences pain during exercises or bathroom visits',
-  'You notice blood in urine or stool',
-  'Symptoms suddenly get worse after improvement',
-  'New symptoms develop (fever, back pain, unexplained weight loss)',
-  'Your child becomes very distressed about their condition',
-  'Daytime wetting starts suddenly in a previously dry child',
-  'Bedwetting hasn\'t improved at all by age 7-8',
-];
-
 export default function AboutPage() {
   const ageMode = useAppStore((s) => s.ageMode);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
+
+  const clinicalSources = [
+    {
+      name: t('about.source_aap'),
+      description: t('about.source_aap_desc'),
+      url: 'https://www.aap.org',
+    },
+    {
+      name: t('about.source_niddk'),
+      description: t('about.source_niddk_desc'),
+      url: 'https://www.niddk.nih.gov',
+    },
+    {
+      name: t('about.source_iccs'),
+      description: t('about.source_iccs_desc'),
+      url: 'https://i-c-c-s.org',
+    },
+    {
+      name: t('about.source_jpu'),
+      description: t('about.source_jpu_desc'),
+    },
+    {
+      name: t('about.source_cochrane'),
+      description: t('about.source_cochrane_desc'),
+    },
+  ];
+
+  const doctorSigns = [
+    t('about.doctor_sign_1'),
+    t('about.doctor_sign_2'),
+    t('about.doctor_sign_3'),
+    t('about.doctor_sign_4'),
+    t('about.doctor_sign_5'),
+    t('about.doctor_sign_6'),
+    t('about.doctor_sign_7'),
+    t('about.doctor_sign_8'),
+  ];
 
   return (
     <Container size="md" className="py-6">
@@ -56,12 +58,10 @@ export default function AboutPage() {
           className={`font-bold mb-2 text-[var(--color-text)] ${isKids ? 'text-2xl' : 'text-xl'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'About Starfish' : 'About'}
+          {t(`about.title_${ageMode}`)}
         </h1>
         <p className="text-[var(--color-text-secondary)] mb-8 text-sm">
-          {isKids
-            ? 'Learn about how Starfish helps kids get stronger!'
-            : 'About the Starfish exercise guidance app.'}
+          {t(`about.subtitle_${ageMode}`)}
         </p>
       </motion.div>
 
@@ -84,18 +84,14 @@ export default function AboutPage() {
             className={`font-bold text-[var(--color-text)] mb-3 ${isKids ? 'text-xl text-center' : 'text-lg'}`}
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            {isKids ? 'What is Starfish?' : 'What is Starfish?'}
+            {t('about.what_is_heading')}
           </h2>
           <div className="space-y-3">
             <p className={`text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
-              {isKids
-                ? 'Starfish is a free app that teaches you exercises to help your body get stronger. These exercises are the same ones that special doctors called physical therapists use to help kids!'
-                : 'Starfish is a free, evidence-based web application that guides children and teens ages 7-16 through age-appropriate pelvic floor exercises. The program is based on techniques used in pediatric pelvic floor physical therapy.'}
+              {t(`about.what_is_${ageMode}`)}
             </p>
             <p className={`text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
-              {isKids
-                ? 'The exercises start easy and get a little harder as you get stronger. You can track your progress, earn badges, and even print a calendar to show how much you\'ve done!'
-                : 'The app provides a structured, progressive exercise program across three phases — Foundation, Building, and Maintenance — with interactive timers, guided breathing, rep counters, and gamified kegel exercises. All data stays on your device; no accounts or personal information are collected.'}
+              {t(`about.what_is_${ageMode}_2`)}
             </p>
           </div>
         </div>
@@ -115,16 +111,14 @@ export default function AboutPage() {
             className={`font-bold text-[var(--color-text)] mb-3 ${isKids ? 'text-xl' : 'text-lg'}`}
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            {isKids ? '⚕️ Important Health Note' : 'Medical Disclaimer'}
+            {t(`about.disclaimer_title_${ageMode}`)}
           </h2>
           <div className="space-y-3">
             <p className={`text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
-              Starfish provides educational exercise guidance and is <strong className="text-[var(--color-text)]">not a substitute for medical advice</strong>.
-              Consult your child&apos;s healthcare provider before beginning any exercise program.
+              {t('about.disclaimer_text_1')}
             </p>
             <p className={`text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
-              If your child experiences pain during any exercise, stop immediately and contact their healthcare provider.
-              The exercises presented are general guidance and may not be appropriate for all conditions.
+              {t('about.disclaimer_text_2')}
             </p>
           </div>
         </div>
@@ -143,13 +137,11 @@ export default function AboutPage() {
           className={`font-bold text-[var(--color-text)] mb-4 ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? '🩺 When to See a Doctor' : 'When to Seek Medical Advice'}
+          {t(`about.doctor_heading_${ageMode}`)}
         </h2>
         <div className="p-6 rounded-[var(--radius-lg)] bg-[var(--color-surface-elevated)] border border-[var(--color-border)]">
           <p className={`text-[var(--color-text-secondary)] mb-4 ${isKids ? 'text-base' : 'text-sm'}`}>
-            {isKids
-              ? 'Talk to your doctor or a grown-up you trust if:'
-              : 'Contact your child\'s healthcare provider if:'}
+            {t(`about.doctor_intro_${ageMode}`)}
           </p>
           <ul className="space-y-2" role="list">
             {doctorSigns.map((sign, i) => (
@@ -163,9 +155,7 @@ export default function AboutPage() {
             ))}
           </ul>
           <p className={`mt-4 text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
-            {isKids
-              ? 'A special doctor called a pelvic floor physical therapist can help you one-on-one. Ask your regular doctor about getting a referral!'
-              : 'A pediatric pelvic floor physical therapist can provide personalized, hands-on assessment and treatment. Ask your pediatrician for a referral.'}
+            {t(`about.doctor_note_${ageMode}`)}
           </p>
         </div>
       </motion.section>
@@ -183,7 +173,7 @@ export default function AboutPage() {
           className={`font-bold text-[var(--color-text)] mb-4 ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? '📖 Where We Learn From' : 'Clinical Sources & References'}
+          {t(`about.sources_heading_${ageMode}`)}
         </h2>
         <div className="space-y-3">
           {clinicalSources.map((source, i) => (
@@ -220,25 +210,25 @@ export default function AboutPage() {
           className={`font-bold text-[var(--color-text)] mb-4 ${isKids ? 'text-xl' : 'text-lg'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? '🔒 Your Privacy' : 'Privacy & Data'}
+          {t(`about.privacy_heading_${ageMode}`)}
         </h2>
         <div className="p-6 rounded-[var(--radius-lg)] bg-[var(--color-surface-elevated)] border border-[var(--color-border)]">
           <ul className={`space-y-2 text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
             <li className="flex gap-2">
               <span className="flex-shrink-0 text-[var(--color-success)]" aria-hidden="true">✓</span>
-              <span>{isKids ? 'We don\'t ask for your name or any personal info' : 'No accounts, registration, or personal information collected'}</span>
+              <span>{t(`about.privacy_1_${ageMode}`)}</span>
             </li>
             <li className="flex gap-2">
               <span className="flex-shrink-0 text-[var(--color-success)]" aria-hidden="true">✓</span>
-              <span>{isKids ? 'Everything is saved only on your own device' : 'All data stored locally on your device via browser storage'}</span>
+              <span>{t(`about.privacy_2_${ageMode}`)}</span>
             </li>
             <li className="flex gap-2">
               <span className="flex-shrink-0 text-[var(--color-success)]" aria-hidden="true">✓</span>
-              <span>{isKids ? 'We don\'t track what you do or share anything with anyone' : 'No analytics tracking, no data sharing with third parties'}</span>
+              <span>{t(`about.privacy_3_${ageMode}`)}</span>
             </li>
             <li className="flex gap-2">
               <span className="flex-shrink-0 text-[var(--color-success)]" aria-hidden="true">✓</span>
-              <span>{isKids ? 'Starfish is free — there are no ads' : 'Free to use with no advertisements'}</span>
+              <span>{t(`about.privacy_4_${ageMode}`)}</span>
             </li>
           </ul>
         </div>

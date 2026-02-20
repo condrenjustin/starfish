@@ -264,7 +264,7 @@ body {
 .mdx-prose ul,
 .mdx-prose ol {
   margin-bottom: 1rem;
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 
 .mdx-prose ul {
@@ -278,15 +278,19 @@ body {
 .mdx-prose li {
   color: var(--color-text-secondary);
   margin-bottom: 0.4rem;
-  padding-left: 0.25rem;
+  padding-inline-start: 0.25rem;
 }
 
 .mdx-prose blockquote {
-  border-left: 3px solid var(--color-primary);
-  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--color-primary);
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
   margin: 1rem 0;
   background: var(--color-primary)/5;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+  border-end-start-radius: 0;
 }
 
 .mdx-prose blockquote p {
@@ -349,7 +353,7 @@ body {
 .skip-to-content {
   position: absolute;
   top: -100%;
-  left: 50%;
+  inset-inline-start: 50%;
   transform: translateX(-50%);
   z-index: 100;
   padding: 0.75rem 1.5rem;
@@ -364,4 +368,19 @@ body {
 
 .skip-to-content:focus {
   top: 1rem;
+}
+
+/* ============================================
+   Yiddish / RTL Support
+   ============================================ */
+
+/* Hebrew script font for Yiddish */
+[lang="yi"] {
+  --font-heading: 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
+  --font-body: 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
+}
+
+/* Flip directional icons (chevrons, arrows) in RTL */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
 }

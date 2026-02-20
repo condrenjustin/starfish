@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { ARTICLES } from '@/lib/articles';
 import Container from '@/components/ui/Container';
 import Card from '@/components/ui/Card';
@@ -11,6 +12,7 @@ import StarfishMascot from '@/components/ui/StarfishMascot';
 export default function LearnPage() {
   const router = useRouter();
   const ageMode = useAppStore((s) => s.ageMode);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   return (
@@ -23,12 +25,10 @@ export default function LearnPage() {
           className={`font-bold mb-2 text-[var(--color-text)] ${isKids ? 'text-2xl' : 'text-xl'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'Learn & Explore' : 'Learn'}
+          {t(`learn.title_${ageMode}`)}
         </h1>
         <p className="text-[var(--color-text-secondary)] mb-6 text-sm">
-          {isKids
-            ? 'Find out how your body works and why these exercises help!'
-            : 'Educational resources about pelvic floor health.'}
+          {t(`learn.subtitle_${ageMode}`)}
         </p>
       </motion.div>
 
@@ -66,7 +66,7 @@ export default function LearnPage() {
                     {isKids ? article.description.kids : article.description.teens}
                   </p>
                   <span className="inline-block mt-2 text-xs text-[var(--color-text-muted)]">
-                    {article.readTime} read
+                    {article.readTime} {t('learn.read_time_suffix')}
                   </span>
                 </div>
                 <svg
@@ -74,7 +74,7 @@ export default function LearnPage() {
                   height="20"
                   viewBox="0 0 20 20"
                   fill="none"
-                  className="flex-shrink-0 mt-1 text-[var(--color-text-muted)]"
+                  className="flex-shrink-0 mt-1 text-[var(--color-text-muted)] flip-rtl"
                   aria-hidden="true"
                 >
                   <path
@@ -100,12 +100,10 @@ export default function LearnPage() {
         role="alert"
       >
         <h3 className="font-semibold text-[var(--color-text)] mb-2">
-          {isKids ? '🩺 When to See a Doctor' : 'When to Seek Medical Advice'}
+          {t(`learn.when_to_see_doctor_${ageMode}`)}
         </h3>
         <p className={`text-[var(--color-text-secondary)] ${isKids ? 'text-base' : 'text-sm'}`}>
-          {isKids
-            ? "These exercises help lots of kids, but sometimes you need a doctor's help too. Talk to your doctor if things aren't getting better after 8 weeks."
-            : 'These exercises complement medical care but don\'t replace it. Consult a healthcare provider if symptoms persist after 8+ weeks, worsen suddenly, or are accompanied by pain.'}
+          {t(`learn.medical_note_${ageMode}`)}
         </p>
       </motion.div>
 
@@ -119,7 +117,7 @@ export default function LearnPage() {
         >
           <StarfishMascot size={64} expression="happy" />
           <p className="mt-2 text-base font-bold text-[var(--color-text)]" style={{ fontFamily: 'var(--font-heading)' }}>
-            Learning about your body is really smart!
+            {t('learn.encouragement_kids')}
           </p>
         </motion.div>
       )}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import ProgressRing from '@/components/ui/ProgressRing';
 import Button from '@/components/ui/Button';
 
@@ -24,6 +25,7 @@ export default function Timer({
   onComplete,
 }: TimerProps) {
   const ageMode = useAppStore((s) => s.ageMode);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const [phase, setPhase] = useState<TimerPhase>('ready');
@@ -124,11 +126,11 @@ export default function Timer({
   };
 
   const phaseLabel = {
-    ready: isKids ? 'Ready?' : 'Ready',
-    hold: isKids ? 'Hold it!' : 'Hold',
-    rest: isKids ? 'Rest!' : 'Rest',
-    'set-rest': isKids ? 'Great set! Rest up!' : 'Set Complete — Rest',
-    complete: isKids ? 'Amazing! 🎉' : 'Complete',
+    ready: t(`timer.phase_ready_${ageMode}`),
+    hold: t(`timer.phase_hold_${ageMode}`),
+    rest: t(`timer.phase_rest_${ageMode}`),
+    'set-rest': t(`timer.phase_set_rest_${ageMode}`),
+    complete: t(`timer.phase_complete_${ageMode}`),
   };
 
   const phaseColor = {
@@ -179,7 +181,7 @@ export default function Timer({
             </motion.span>
             {phase !== 'ready' && phase !== 'complete' && (
               <span className="text-xs text-[var(--color-text-muted)] block mt-1">
-                seconds
+                {t('timer.seconds_label')}
               </span>
             )}
           </div>
@@ -200,7 +202,7 @@ export default function Timer({
       <div className="flex gap-6 mb-6 text-center">
         <div>
           <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider">
-            {isKids ? 'Rep' : 'Rep'}
+            {t('timer.rep_label')}
           </p>
           <p className={`font-bold text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}>
             {currentRep} / {reps}
@@ -209,7 +211,7 @@ export default function Timer({
         {sets > 1 && (
           <div>
             <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider">
-              {isKids ? 'Set' : 'Set'}
+              {t('timer.set_label')}
             </p>
             <p className={`font-bold text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}>
               {currentSet} / {sets}
@@ -222,7 +224,7 @@ export default function Timer({
       <div className="flex gap-3">
         {phase === 'ready' && (
           <Button size="lg" onClick={handleStart}>
-            {isKids ? "Let's Go! 🚀" : 'Start'}
+            {t(`timer.start_${ageMode}`)}
           </Button>
         )}
 
@@ -230,22 +232,22 @@ export default function Timer({
           <>
             {isRunning ? (
               <Button variant="outline" size="md" onClick={handlePause}>
-                {isKids ? 'Pause ⏸️' : 'Pause'}
+                {t(`timer.pause_${ageMode}`)}
               </Button>
             ) : (
               <Button size="md" onClick={handleResume}>
-                {isKids ? 'Continue ▶️' : 'Resume'}
+                {t(`timer.continue_${ageMode}`)}
               </Button>
             )}
             <Button variant="ghost" size="md" onClick={handleReset}>
-              {isKids ? 'Start Over 🔄' : 'Reset'}
+              {t(`timer.reset_${ageMode}`)}
             </Button>
           </>
         )}
 
         {phase === 'complete' && (
           <Button size="lg" onClick={onComplete}>
-            {isKids ? 'Done! 🎉' : 'Continue'}
+            {t(`timer.done_${ageMode}`)}
           </Button>
         )}
       </div>

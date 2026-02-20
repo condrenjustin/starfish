@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import Button from '@/components/ui/Button';
 import StarfishMascot from '@/components/ui/StarfishMascot';
 import { checkNewBadges } from '@/lib/gamification';
@@ -21,6 +22,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
   const completedSessions = useAppStore((s) => s.completedSessions);
   const currentPhase = useAppStore((s) => s.currentPhase);
   const earnedBadges = useAppStore((s) => s.earnedBadges);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   // Mark today as completed on mount
@@ -81,7 +83,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              Amazing job! 🎉
+              {t('session_complete.title_kids')}
             </motion.h2>
 
             {/* Stars */}
@@ -146,7 +148,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              Session complete
+              {t('session_complete.title_teens')}
             </motion.h2>
           </>
         )}
@@ -159,12 +161,8 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
           transition={{ delay: 0.4 }}
         >
           {currentStreak > 1
-            ? isKids
-              ? `🔥 ${currentStreak} days in a row! Keep going!`
-              : `${currentStreak} day streak`
-            : isKids
-            ? "You did your first exercise today! Let's keep it up!"
-            : 'Great start. Come back tomorrow to build your streak.'}
+            ? t(`session_complete.streak_multiple_${ageMode}`, { count: currentStreak })
+            : t(`session_complete.streak_first_${ageMode}`)}
         </motion.p>
 
         {/* Encouragement */}
@@ -174,9 +172,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
-          {isKids
-            ? 'Starfish are strong — and so are you!'
-            : 'Consistency is what matters most. Nice work.'}
+          {t(`session_complete.encouragement_${ageMode}`)}
         </motion.p>
 
         {/* New badges */}
@@ -188,7 +184,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
             transition={{ delay: 0.6 }}
           >
             <p className="font-semibold text-[var(--color-text)] text-sm mb-2">
-              {isKids ? '🏆 New Badge Earned!' : 'New Badge'}
+              {t('session_complete.new_badge')}
             </p>
             {newBadges.map((badge) => (
               <p key={badge.id} className="text-sm text-[var(--color-text-secondary)]">
@@ -206,7 +202,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
           transition={{ delay: 0.6 }}
         >
           <Button size="lg" fullWidth onClick={handleDone}>
-            {isKids ? 'Back to Home 🏠' : 'Done'}
+            {t(`session_complete.back_home_${ageMode}`)}
           </Button>
           <Button
             variant="ghost"
@@ -214,7 +210,7 @@ export default function SessionComplete({ onClose }: SessionCompleteProps) {
             fullWidth
             onClick={() => router.push('/progress')}
           >
-            {isKids ? 'See My Progress ⭐' : 'View Progress'}
+            {t(`session_complete.view_progress_${ageMode}`)}
           </Button>
         </motion.div>
       </motion.div>

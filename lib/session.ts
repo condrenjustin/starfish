@@ -1,4 +1,4 @@
-import { Condition, DailySession, Exercise, Phase } from '@/lib/types';
+import { Condition, DailySession, Exercise, Language, Phase } from '@/lib/types';
 import { getAllExercises } from '@/lib/exercises';
 import { getExerciseConfig } from '@/lib/progression';
 import { WARMUP_IDS, COOLDOWN_IDS } from '@/config/pathways';
@@ -11,9 +11,10 @@ import { PHASES } from '@/config/phases';
 export function generateDailySession(
   dayNumber: number,
   pathway: Condition[],
-  phase: Phase
+  phase: Phase,
+  lang: Language = 'en'
 ): DailySession {
-  const exerciseCatalog = getAllExercises();
+  const exerciseCatalog = getAllExercises(lang);
 
   // 1. Filter exercises by pathway conditions and current phase
   const available = exerciseCatalog.filter(

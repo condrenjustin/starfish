@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { KegelGameProps } from './KegelGame';
+import { useTranslation } from '@/hooks/useTranslation';
 import Button from '@/components/ui/Button';
 import ProgressRing from '@/components/ui/ProgressRing';
 
@@ -22,6 +23,7 @@ export default function TeenKegelGame({
   gameConfig,
   onComplete,
 }: KegelGameProps) {
+  const { t } = useTranslation();
   const [phase, setPhase] = useState<GamePhase>('ready');
   const [currentSet, setCurrentSet] = useState(1);
   const [currentAction, setCurrentAction] = useState<'squeeze' | 'release' | 'wait'>('wait');
@@ -169,17 +171,16 @@ export default function TeenKegelGame({
             exit={{ opacity: 0 }}
           >
             <h3 className="text-xl font-bold text-[var(--color-text)] mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
-              {gameType === 'hold-challenge' ? 'Hold Challenge' : 'Squeeze & Release'}
+              {gameType === 'hold-challenge' ? t('kegel_game_teens.title_hold') : t('kegel_game_teens.title_squeeze')}
             </h3>
             <p className="text-sm text-[var(--color-text-secondary)] mb-2 max-w-sm">
-              Press and hold the button to match the on-screen prompts.
-              Score is based on timing accuracy.
+              {t('kegel_game_teens.instructions')}
             </p>
             <p className="text-xs text-[var(--color-text-muted)] mb-6">
-              {reps} reps · {sets > 1 ? `${sets} sets` : '1 set'}
+              {t('kegel_game_teens.reps_sets', { reps, sets: sets > 1 ? `${sets} sets` : '1 set' })}
             </p>
             <Button size="lg" onClick={handleStart}>
-              Start
+              {t('kegel_game_teens.start')}
             </Button>
           </motion.div>
         )}
@@ -205,7 +206,7 @@ export default function TeenKegelGame({
               aria-live="assertive"
               role="status"
             >
-              {currentAction === 'squeeze' ? 'Squeeze' : 'Release'}
+              {currentAction === 'squeeze' ? t('kegel_game_teens.squeeze') : t('kegel_game_teens.release')}
             </motion.p>
 
             {/* Orb visualization */}
@@ -284,13 +285,12 @@ export default function TeenKegelGame({
               whileTap={{ scale: 0.97 }}
               aria-label="Hold to squeeze"
             >
-              {isSqueezed ? 'Holding...' : 'Press & Hold'}
+              {isSqueezed ? t('kegel_game_teens.button_active') : t('kegel_game_teens.button')}
             </motion.button>
 
             {/* Progress */}
             <p className="text-xs text-[var(--color-text-muted)] mt-4">
-              {sets > 1 ? `Set ${currentSet}/${sets} · ` : ''}
-              {Math.min(Math.floor(actionIndex / 2) + 1, reps)}/{reps} reps
+              {t('kegel_game_teens.progress', { setsText: sets > 1 ? `Set ${currentSet}/${sets} · ` : '', reps: `${Math.min(Math.floor(actionIndex / 2) + 1, reps)}/${reps}`, repPlural: reps === 1 ? '' : 's' })}
             </p>
           </motion.div>
         )}
@@ -304,7 +304,7 @@ export default function TeenKegelGame({
             exit={{ opacity: 0 }}
           >
             <h3 className="text-lg font-bold text-[var(--color-text)] mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
-              Rest
+              {t('kegel_game_teens.rest_title')}
             </h3>
             <ProgressRing
               progress={restSeconds > 0 ? 1 - restTime / restSeconds : 0}
@@ -315,7 +315,7 @@ export default function TeenKegelGame({
               <span className="text-2xl font-bold text-[var(--color-text)]">{restTime}</span>
             </ProgressRing>
             <p className="text-sm text-[var(--color-text-muted)] mt-4">
-              Set {currentSet + 1} starting soon
+              {t('kegel_game_teens.rest_text', { current: currentSet + 1 })}
             </p>
           </motion.div>
         )}
@@ -328,7 +328,7 @@ export default function TeenKegelGame({
             animate={{ opacity: 1, scale: 1 }}
           >
             <h3 className="text-xl font-bold text-[var(--color-text)] mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
-              Session Results
+              {t('kegel_game_teens.results_title')}
             </h3>
 
             {/* Score ring */}
@@ -350,11 +350,11 @@ export default function TeenKegelGame({
             <div className="grid grid-cols-2 gap-3 mb-6">
               <div className="p-3 rounded-[var(--radius-md)] bg-[var(--color-surface)] text-center">
                 <p className="text-lg font-bold text-[var(--color-text)]">{Math.round(accuracy * 100)}%</p>
-                <p className="text-xs text-[var(--color-text-muted)]">Accuracy</p>
+                <p className="text-xs text-[var(--color-text-muted)]">{t('kegel_game_teens.accuracy')}</p>
               </div>
               <div className="p-3 rounded-[var(--radius-md)] bg-[var(--color-surface)] text-center">
                 <p className="text-lg font-bold text-[var(--color-text)]">{correctCount}/{totalSqueezes}</p>
-                <p className="text-xs text-[var(--color-text-muted)]">Correct</p>
+                <p className="text-xs text-[var(--color-text-muted)]">{t('kegel_game_teens.correct')}</p>
               </div>
             </div>
 
@@ -365,16 +365,16 @@ export default function TeenKegelGame({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
               >
-                Perfect score!
+                {t('kegel_game_teens.perfect')}
               </motion.p>
             )}
 
             <div className="flex gap-3 justify-center">
               <Button onClick={handleFinish}>
-                Continue
+                {t('kegel_game_teens.continue')}
               </Button>
               <Button variant="outline" onClick={handleStart}>
-                Try Again
+                {t('kegel_game_teens.try_again')}
               </Button>
             </div>
           </motion.div>

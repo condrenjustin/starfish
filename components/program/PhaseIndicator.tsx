@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getRecommendedPhase } from '@/lib/progression';
 import { PHASES, PHASE_ORDER } from '@/config/phases';
 import Button from '@/components/ui/Button';
@@ -11,6 +12,7 @@ export default function PhaseIndicator() {
   const currentPhase = useAppStore((s) => s.currentPhase);
   const programStartDate = useAppStore((s) => s.programStartDate);
   const advancePhase = useAppStore((s) => s.advancePhase);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const recommendedPhase = getRecommendedPhase(programStartDate);
@@ -26,7 +28,7 @@ export default function PhaseIndicator() {
       <div className="flex items-center justify-between mb-4">
         <div>
           <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-medium">
-            Current Phase
+            {t('phase_indicator.current_phase')}
           </p>
           <p
             className={`font-bold text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}
@@ -37,7 +39,7 @@ export default function PhaseIndicator() {
         </div>
         {phaseDef.durationWeeks > 0 && (
           <span className="text-sm text-[var(--color-text-secondary)]">
-            {phaseDef.durationWeeks} weeks
+            {t('phase_indicator.weeks', { count: phaseDef.durationWeeks })}
           </span>
         )}
       </div>
@@ -94,10 +96,10 @@ export default function PhaseIndicator() {
 
       {/* Phase config summary */}
       <div className="flex gap-3 flex-wrap mb-4">
-        <ConfigBadge label="Hold" value={`${phaseDef.defaultConfig.holdSeconds}s`} />
-        <ConfigBadge label="Reps" value={`${phaseDef.defaultConfig.reps}`} />
-        <ConfigBadge label="Sets" value={`${phaseDef.defaultConfig.sets}`} />
-        <ConfigBadge label="Exercises/day" value={`${phaseDef.exercisesPerDay}`} />
+        <ConfigBadge label={t('phase_config.hold')} value={`${phaseDef.defaultConfig.holdSeconds}s`} />
+        <ConfigBadge label={t('phase_config.reps')} value={`${phaseDef.defaultConfig.reps}`} />
+        <ConfigBadge label={t('phase_config.sets')} value={`${phaseDef.defaultConfig.sets}`} />
+        <ConfigBadge label={t('phase_config.exercises_per_day')} value={`${phaseDef.exercisesPerDay}`} />
       </div>
 
       {/* Advance button */}
@@ -105,13 +107,13 @@ export default function PhaseIndicator() {
         <div className="mt-4 p-3 rounded-[var(--radius-md)] bg-[var(--color-primary)]/5 border border-[var(--color-primary)]/20">
           <p className="text-sm text-[var(--color-text-secondary)] mb-3">
             {isKids
-              ? "You've been doing great! Ready to move to the next level?"
-              : `Based on your start date, you may be ready for the ${PHASES[PHASE_ORDER[currentPhaseIdx + 1]].name} phase.`}
+              ? t('phase_indicator.level_up_intro_kids')
+              : t('phase_indicator.level_up_intro_teens', { phase: PHASES[PHASE_ORDER[currentPhaseIdx + 1]].name })}
           </p>
           <Button variant="outline" size="sm" onClick={advancePhase}>
             {isKids
-              ? `Level up to ${PHASES[PHASE_ORDER[currentPhaseIdx + 1]].name}! 🚀`
-              : `Advance to ${PHASES[PHASE_ORDER[currentPhaseIdx + 1]].name}`}
+              ? t('phase_indicator.level_up_kids', { phase: PHASES[PHASE_ORDER[currentPhaseIdx + 1]].name })
+              : t('phase_indicator.level_up_teens', { phase: PHASES[PHASE_ORDER[currentPhaseIdx + 1]].name })}
           </Button>
         </div>
       )}

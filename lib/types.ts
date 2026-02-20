@@ -5,6 +5,7 @@
 export type Condition = 'incontinence' | 'enuresis' | 'constipation';
 export type Phase = 'foundation' | 'building' | 'maintenance';
 export type AgeMode = 'kids' | 'teens';
+export type Language = 'en' | 'es' | 'yi';
 
 // ============================================
 // Exercise Data Model
@@ -153,6 +154,7 @@ export interface ConditionPathway {
 
 export interface AppState {
   ageMode: AgeMode | null;
+  language: Language;
   selectedConditions: Condition[];
   currentPhase: Phase;
   programStartDate: string | null;
@@ -164,6 +166,7 @@ export interface AppState {
   earnedBadges: string[];
 
   setAgeMode: (mode: AgeMode) => void;
+  setLanguage: (lang: Language) => void;
   selectConditions: (conditions: Condition[]) => void;
   completeSession: (date: string) => void;
   advancePhase: () => void;

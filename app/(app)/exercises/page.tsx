@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getAllExercises, getExercisesForPathway } from '@/lib/exercises';
 import { Condition, AgeMode } from '@/lib/types';
 import Container from '@/components/ui/Container';
@@ -11,35 +12,36 @@ import ExerciseCard from '@/components/exercises/ExerciseCard';
 
 type FilterMode = 'all' | 'my-program' | Condition;
 
-const FILTER_OPTIONS: { id: FilterMode; label: { kids: string; teens: string } }[] = [
-  { id: 'my-program', label: { kids: 'My Program', teens: 'My Program' } },
-  { id: 'all', label: { kids: 'All Exercises', teens: 'All Exercises' } },
-  { id: 'incontinence', label: { kids: 'Daytime', teens: 'Incontinence' } },
-  { id: 'enuresis', label: { kids: 'Bedwetting', teens: 'Enuresis' } },
-  { id: 'constipation', label: { kids: 'Constipation', teens: 'Constipation' } },
-];
-
 export default function ExercisesPage() {
   const router = useRouter();
   const ageMode = useAppStore((s) => s.ageMode) as AgeMode;
   const selectedConditions = useAppStore((s) => s.selectedConditions);
+  const { t, language } = useTranslation();
   const [filter, setFilter] = useState<FilterMode>(
     selectedConditions.length > 0 ? 'my-program' : 'all'
   );
   const isKids = ageMode === 'kids';
 
+  const filterOptions: { id: FilterMode; label: string }[] = [
+    { id: 'my-program', label: t('exercises.filter_my_program') },
+    { id: 'all', label: t('exercises.filter_all') },
+    { id: 'incontinence', label: isKids ? t('exercises.filter_incontinence_kids') : t('exercises.filter_incontinence_teens') },
+    { id: 'enuresis', label: isKids ? t('exercises.filter_enuresis_kids') : t('exercises.filter_enuresis_teens') },
+    { id: 'constipation', label: t('exercises.filter_constipation') },
+  ];
+
   const exercises = useMemo(() => {
     if (filter === 'all') {
-      return getAllExercises();
+      return getAllExercises(language);
     }
     if (filter === 'my-program') {
       return selectedConditions.length > 0
-        ? getExercisesForPathway(selectedConditions)
-        : getAllExercises();
+        ? getExercisesForPathway(selectedConditions, undefined, language)
+        : getAllExercises(language);
     }
     // Individual condition filter
-    return getExercisesForPathway([filter as Condition]);
-  }, [filter, selectedConditions]);
+    return getExercisesForPathway([filter as Condition], undefined, language);
+  }, [filter, selectedConditions, language]);
 
   return (
     <Container size="md" className="py-6">
@@ -49,16 +51,16 @@ export default function ExercisesPage() {
           className={`font-bold text-[var(--color-text)] ${isKids ? 'text-2xl' : 'text-xl'}`}
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {isKids ? 'Exercise Library' : 'Exercises'}
+          {t(`exercises.title_${ageMode}`)}
         </h1>
         <p className="text-sm text-[var(--color-text-muted)] mt-1">
-          {exercises.length} exercise{exercises.length !== 1 ? 's' : ''}
+          {t('exercises.exercise_count', { count: exercises.length, plural: exercises.length !== 1 ? 's' : '' })}
         </p>
       </div>
 
       {/* Filter chips */}
       <div className="flex gap-2 mb-6 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0">
-        {FILTER_OPTIONS.map((option) => {
+        {filterOptions.map((option) => {
           const isActive = filter === option.id;
           // Only show "My Program" if conditions are selected
           if (option.id === 'my-program' && selectedConditions.length === 0) return null;
@@ -74,7 +76,7 @@ export default function ExercisesPage() {
               } ${isKids ? 'min-h-[44px]' : 'min-h-[36px]'}`}
               aria-pressed={isActive}
             >
-              {isKids ? option.label.kids : option.label.teens}
+              {option.label}
             </button>
           );
         })}
@@ -105,7 +107,7 @@ export default function ExercisesPage() {
       {exercises.length === 0 && (
         <div className="text-center py-12">
           <p className="text-[var(--color-text-muted)]">
-            No exercises found for this filter.
+            {t('exercises.no_exercises')}
           </p>
         </div>
       )}

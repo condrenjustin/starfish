@@ -3,17 +3,20 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import StarfishMascot from '@/components/ui/StarfishMascot';
-
-const navItems = [
-  { href: '/program', label: 'Home', icon: '🏠' },
-  { href: '/exercises', label: 'Exercises', icon: '💪' },
-  { href: '/learn', label: 'Learn', icon: '📚' },
-  { href: '/progress', label: 'Progress', icon: '⭐' },
-  { href: '/about', label: 'About', icon: 'ℹ️' },
-];
+import LanguageSwitcher from './LanguageSwitcher';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function KidsNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: '/program', label: t('nav.home'), icon: '🏠' },
+    { href: '/exercises', label: t('nav.exercises'), icon: '💪' },
+    { href: '/learn', label: t('nav.learn'), icon: '📚' },
+    { href: '/progress', label: t('nav.progress'), icon: '⭐' },
+    { href: '/about', label: t('nav.about'), icon: 'ℹ️' },
+  ];
 
   return (
     <>
@@ -26,6 +29,7 @@ export default function KidsNav() {
               Starfish
             </span>
           </Link>
+          <LanguageSwitcher />
         </div>
       </header>
 

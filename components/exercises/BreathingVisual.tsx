@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import StarfishMascot from '@/components/ui/StarfishMascot';
 import Button from '@/components/ui/Button';
 
@@ -22,6 +23,7 @@ export default function BreathingVisual({
   onComplete,
 }: BreathingVisualProps) {
   const ageMode = useAppStore((s) => s.ageMode);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const [phase, setPhase] = useState<BreathPhase>('ready');
@@ -115,10 +117,10 @@ export default function BreathingVisual({
       : 0.85;
 
   const phaseLabel = {
-    ready: isKids ? "Let's breathe together!" : 'Ready',
-    inhale: isKids ? 'Breathe in...' : 'Inhale',
-    exhale: isKids ? 'Breathe out...' : 'Exhale',
-    complete: isKids ? 'Great breathing! 🌟' : 'Complete',
+    ready: t(`breathing.phase_ready_${ageMode}`),
+    inhale: t(`breathing.phase_inhale_${ageMode}`),
+    exhale: t(`breathing.phase_exhale_${ageMode}`),
+    complete: t(`breathing.phase_complete_${ageMode}`),
   };
 
   const phaseColor = {
@@ -237,15 +239,15 @@ export default function BreathingVisual({
 
       <p className="text-xs text-[var(--color-text-muted)] mb-4">
         {isKids
-          ? `Breath ${Math.min(currentCycle + 1, cycles)} of ${cycles}`
-          : `Cycle ${Math.min(currentCycle + 1, cycles)} / ${cycles}`}
+          ? t('breathing.cycle_kids', { current: Math.min(currentCycle + 1, cycles), total: cycles })
+          : t('breathing.cycle_teens', { current: Math.min(currentCycle + 1, cycles), total: cycles })}
       </p>
 
       {/* Controls */}
       <div className="flex gap-3">
         {phase === 'ready' && (
           <Button size="lg" onClick={handleStart}>
-            {isKids ? "Let's Breathe! 🌬️" : 'Start'}
+            {t(`breathing.start_${ageMode}`)}
           </Button>
         )}
 
@@ -253,22 +255,22 @@ export default function BreathingVisual({
           <>
             {isRunning ? (
               <Button variant="outline" size="md" onClick={handlePause}>
-                {isKids ? 'Pause ⏸️' : 'Pause'}
+                {t(`breathing.pause_${ageMode}`)}
               </Button>
             ) : (
               <Button size="md" onClick={handleResume}>
-                {isKids ? 'Continue ▶️' : 'Resume'}
+                {t(`breathing.continue_${ageMode}`)}
               </Button>
             )}
             <Button variant="ghost" size="md" onClick={handleReset}>
-              {isKids ? 'Start Over 🔄' : 'Reset'}
+              {t(`breathing.reset_${ageMode}`)}
             </Button>
           </>
         )}
 
         {phase === 'complete' && (
           <Button size="lg" onClick={onComplete}>
-            {isKids ? 'Done! 🎉' : 'Continue'}
+            {t(`breathing.done_${ageMode}`)}
           </Button>
         )}
       </div>

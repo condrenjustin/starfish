@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '@/stores/useAppStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import ProgressRing from '@/components/ui/ProgressRing';
 import Button from '@/components/ui/Button';
 
@@ -22,6 +23,7 @@ export default function RepCounter({
   onComplete,
 }: RepCounterProps) {
   const ageMode = useAppStore((s) => s.ageMode);
+  const { t } = useTranslation();
   const isKids = ageMode === 'kids';
 
   const [phase, setPhase] = useState<CounterPhase>('ready');
@@ -103,10 +105,10 @@ export default function RepCounter({
           exit={{ opacity: 0, y: 10 }}
           aria-live="polite"
         >
-          {phase === 'ready' && (isKids ? 'Ready to count?' : 'Ready')}
-          {phase === 'counting' && (isKids ? 'Tap after each rep!' : 'Tap to count')}
-          {phase === 'set-rest' && (isKids ? 'Rest! 😌' : 'Rest between sets')}
-          {phase === 'complete' && (isKids ? 'All done! 🎉' : 'Complete')}
+          {phase === 'ready' && t(`rep_counter.phase_ready_${ageMode}`)}
+          {phase === 'counting' && t(`rep_counter.phase_counting_${ageMode}`)}
+          {phase === 'set-rest' && t(`rep_counter.phase_rest_${ageMode}`)}
+          {phase === 'complete' && t(`rep_counter.phase_complete_${ageMode}`)}
         </motion.p>
       </AnimatePresence>
 
@@ -124,7 +126,7 @@ export default function RepCounter({
               <span className={`block font-bold text-[var(--color-text)] ${isKids ? 'text-4xl' : 'text-3xl'}`}>
                 {restTimeLeft}
               </span>
-              <span className="text-xs text-[var(--color-text-muted)]">seconds rest</span>
+              <span className="text-xs text-[var(--color-text-muted)]">{t('rep_counter.seconds_rest')}</span>
             </div>
           </ProgressRing>
         </div>
@@ -137,9 +139,9 @@ export default function RepCounter({
           disabled={phase === 'complete'}
           aria-label={
             phase === 'ready'
-              ? 'Tap to start counting'
+              ? t('rep_counter.ready_aria')
               : phase === 'counting'
-              ? `Rep ${currentRep} of ${reps}. Tap to count next rep.`
+              ? t('rep_counter.counting_aria', { current: currentRep, total: reps })
               : 'Exercise complete'
           }
         >
@@ -173,7 +175,7 @@ export default function RepCounter({
                     </motion.span>
                   </AnimatePresence>
                   <span className="text-xs text-[var(--color-text-muted)] block mt-1">
-                    of {reps}
+                    {t('rep_counter.of_reps', { total: reps })}
                   </span>
                 </>
               )}
@@ -197,7 +199,7 @@ export default function RepCounter({
       {sets > 1 && (
         <div className="flex gap-6 mb-6 text-center">
           <div>
-            <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider">Set</p>
+            <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider">{t('timer.set_label')}</p>
             <p className={`font-bold text-[var(--color-text)] ${isKids ? 'text-xl' : 'text-lg'}`}>
               {currentSet} / {sets}
             </p>
@@ -212,7 +214,7 @@ export default function RepCounter({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          {isKids ? 'Tap the circle after each rep!' : 'Tap after completing each rep'}
+          {isKids ? t('rep_counter.tap_instruction_kids') : t('rep_counter.tap_instruction')}
         </motion.p>
       )}
 
@@ -220,19 +222,19 @@ export default function RepCounter({
       <div className="flex gap-3">
         {phase === 'ready' && (
           <Button size="lg" onClick={handleTap}>
-            {isKids ? "Start Counting! 💪" : 'Start'}
+            {t(`rep_counter.start_${ageMode}`)}
           </Button>
         )}
 
         {phase === 'counting' && (
           <Button variant="ghost" size="sm" onClick={handleReset}>
-            {isKids ? 'Start Over 🔄' : 'Reset'}
+            {t(`rep_counter.reset_${ageMode}`)}
           </Button>
         )}
 
         {phase === 'complete' && (
           <Button size="lg" onClick={onComplete}>
-            {isKids ? 'Done! 🎉' : 'Continue'}
+            {t(`rep_counter.done_${ageMode}`)}
           </Button>
         )}
       </div>

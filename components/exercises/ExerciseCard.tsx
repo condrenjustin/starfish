@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Exercise, AgeMode } from '@/lib/types';
+import { useTranslation } from '@/hooks/useTranslation';
 import Card from '@/components/ui/Card';
 
 interface ExerciseCardProps {
@@ -11,14 +12,6 @@ interface ExerciseCardProps {
   index?: number;
 }
 
-const INTERACTION_LABELS: Record<string, { icon: string; label: string }> = {
-  timer: { icon: '⏱️', label: 'Timer' },
-  'rep-counter': { icon: '🔢', label: 'Reps' },
-  'breathing-guide': { icon: '🌬️', label: 'Breathing' },
-  game: { icon: '🎮', label: 'Game' },
-  static: { icon: '📖', label: 'Guide' },
-};
-
 const CONDITION_COLORS: Record<string, string> = {
   incontinence: 'bg-blue-100 text-blue-700',
   enuresis: 'bg-indigo-100 text-indigo-700',
@@ -27,7 +20,19 @@ const CONDITION_COLORS: Record<string, string> = {
 
 export default function ExerciseCard({ exercise, ageMode, onClick, index = 0 }: ExerciseCardProps) {
   const isKids = ageMode === 'kids';
-  const interaction = INTERACTION_LABELS[exercise.interaction.type] || { icon: '💪', label: 'Exercise' };
+  const { t } = useTranslation();
+
+  const interactionKey = exercise.interaction.type === 'rep-counter' ? 'reps'
+    : exercise.interaction.type === 'breathing-guide' ? 'breathing'
+    : exercise.interaction.type === 'timer' ? 'timer'
+    : exercise.interaction.type === 'game' ? 'game'
+    : 'guide';
+
+  const interactionIcon = exercise.interaction.type === 'timer' ? '⏱️'
+    : exercise.interaction.type === 'rep-counter' ? '🔢'
+    : exercise.interaction.type === 'breathing-guide' ? '🌬️'
+    : exercise.interaction.type === 'game' ? '🎮'
+    : '📖';
 
   return (
     <motion.div
@@ -43,7 +48,7 @@ export default function ExerciseCard({ exercise, ageMode, onClick, index = 0 }: 
               isKids ? 'w-14 h-14 text-2xl' : 'w-11 h-11 text-lg'
             }`}
           >
-            {interaction.icon}
+            {interactionIcon}
           </div>
 
           <div className="flex-1 min-w-0">
@@ -64,7 +69,7 @@ export default function ExerciseCard({ exercise, ageMode, onClick, index = 0 }: 
             <div className="flex gap-1.5 mt-3 flex-wrap">
               {/* Interaction type */}
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--color-surface)] text-[var(--color-text-secondary)]">
-                {interaction.icon} {interaction.label}
+                {interactionIcon} {t(`exercise_card.${interactionKey}`)}
               </span>
 
               {/* Difficulty */}
@@ -93,7 +98,7 @@ export default function ExerciseCard({ exercise, ageMode, onClick, index = 0 }: 
             height="20"
             viewBox="0 0 20 20"
             fill="none"
-            className="flex-shrink-0 mt-1 text-[var(--color-text-muted)]"
+            className="flex-shrink-0 mt-1 text-[var(--color-text-muted)] flip-rtl"
           >
             <path
               d="M7.5 5L12.5 10L7.5 15"
